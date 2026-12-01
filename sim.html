@@ -81,6 +81,7 @@
         <a href="#ejercicios">Ejercicios</a>
         <a href="#ejercicio-editorial">Diseño de ejercicios</a>
         <a href="#fisica">Física y evaluación</a>
+        <a href="#novedades">Novedades</a>
         <a href="#desarrollo-fisica">Desarrollo del motor</a>
         <a href="#metodo">Método Patrón</a>
       </nav></div>
@@ -89,7 +90,7 @@
       <img src="./assets/sim-hero.webp" width="1440" height="960" alt="" fetchpriority="high">
       <div class="wrap hero-copy">
         <h1>La maniobra empieza <strong>antes del muelle.</strong></h1>
-        <p>Un simulador náutico en 3D para practicar atraques, reconocer riesgos de abordaje y entender qué hace el barco cuando tomas el mando.</p>
+        <p>Un simulador náutico en 3D para practicar atraques, reconocer riesgos de abordaje y entender qué hace el barco cuando tomas el mando. En desarrollo, abierto en preproducción.</p>
         <div class="actions">
           <a class="button primary" href="https://patron-sim-app.web.app/">Abrir el simulador ↗</a>
           <a class="button" href="#maniobra">Ver un ejercicio</a>
@@ -105,7 +106,7 @@
         <div class="grid">
           <article class="card"><h3>Conoce el barco</h3><p>Recorre un crucero por niveles, localiza la sentina y los grifos de fondo, o explora cómo gobierna la pala con arrancada.</p></article>
           <article class="card"><h3>Maniobra en puerto</h3><p>Atraca de costado por babor, entra de popa en una plaza de pantalán o practica una aproximación con viento. Prepara las defensas y decide qué cabo dar primero.</p></article>
-          <article class="card"><h3>Fondea y navega</h3><p>Fondea en una cala con brisa, sigue un canal balizado o resuelve una vuelta encontrada en mar abierto. El catálogo también incluye ejercicios en Chipiona.</p></article>
+          <article class="card"><h3>Fondea y navega</h3><p>Fondea en una cala con brisa, sigue un canal balizado o resuelve una vuelta encontrada en mar abierto. El catálogo también incluye ejercicios en Chipiona y en Gelves, con el puerto y el río reconocibles.</p></article>
         </div>
       </div>
     </section>
@@ -169,9 +170,24 @@
       </div>
     </section>
 
+    <section id="novedades" aria-labelledby="novedades-titulo">
+      <div class="wrap">
+        <p class="eyebrow">Novedades · 1 de diciembre de 2026</p>
+        <h2 id="novedades-titulo">Un río reconocible y una interfaz para el móvil.</h2>
+        <p class="lead">Lo último que se ha incorporado al simulador. Está en preproducción y se sigue revisando.</p>
+        <div class="grid">
+          <article class="card"><h3>Gelves, el río real</h3><p>El pueblo y el frente del puerto se levantan con datos abiertos (Catastro, LiDAR del PNOA y ortofoto). El fondo del cauce, las balizas de la bocana y el tendido eléctrico con su gálibo salen de la carta del Instituto Hidrográfico de la Marina, con su permiso, y la marea sigue las constantes armónicas del mareógrafo de Sevilla. Un aviso compara la altura libre del tendido con el calado aéreo del barco.</p></article>
+          <article class="card"><h3>Gobierno en pantalla</h3><p>Interfaz pensada para el móvil: rumbo grande arriba, instrumentos a la izquierda (velocidad, viento, sonda y un mini plóter) y un solo botón «Maniobra» con los paneles de amarras y defensas. La caña y la máquina quedan a mano de los pulgares. Aún sin comprobar en todos los dispositivos.</p></article>
+          <article class="card"><h3>Agua y cielo de día</h3><p>Un agua más viva (detalle calculado con FFT, luz propia y espuma deshilachada con mal tiempo) y un cielo con nubes y perspectiva aérea. Es solo visual: la física no lo lee.</p></article>
+          <article class="card"><h3>Barcos de Patrón Vessel</h3><p>El simulador lee los perfiles de los barcos de Patrón Vessel, comprueba su integridad y los pone a escala real. La maniobra con barcos de Vessel es todavía experimental y sus perfiles no están calibrados con el barco real.</p></article>
+        </div>
+        <p class="note">Próximos pasos del proyecto, sin fecha: una portada de entrada, física para motoras rápidas, la orilla de Gelves con el LiDAR de 2024, el puerto de Aguadulce y la grabación de maniobras con fantasmas para compararte con otros.</p>
+      </div>
+    </section>
+
     <section class="workshop" id="desarrollo-fisica" aria-labelledby="desarrollo-titulo">
       <div class="wrap">
-        <p class="eyebrow">Desarrollo del motor · 24 de noviembre de 2026</p>
+        <p class="eyebrow">Desarrollo del motor · 1 de diciembre de 2026</p>
         <h2 id="desarrollo-titulo">Cómo estamos construyendo la física.</h2>
         <p class="lead">Afinamos el motor maniobra a maniobra. Cada cambio parte de un comportamiento que queremos reproducir, como la caída de la popa al dar atrás, y se compara con resultados de referencia antes de incorporarlo.</p>
         <div class="grid">
@@ -198,7 +214,7 @@
           <article class="card">
             <p class="eyebrow">Oleaje costero</p>
             <h3>Cómo se transforma la ola al acercarse a tierra</h3>
-            <p>La versión de desarrollo combina mar de viento y mar de fondo. En una franja costera modela refracción, abrigo y rotura por profundidad. Aplicar las fuerzas del oleaje al casco pertenece al siguiente incremento.</p>
+            <p>La versión de desarrollo combina mar de viento y mar de fondo. En una franja costera modela refracción, abrigo y rotura por profundidad. La respuesta del casco a las crestas (flotación, balance y cabeceo) ya forma parte del motor y llega a los ejercicios navegables.</p>
           </article>
           <article class="card">
             <p class="eyebrow">Vela y Patrón Vessel</p>
@@ -214,8 +230,8 @@
           </div>
           <div>
             <h3>Qué está disponible y qué se está validando</h3>
-            <p>La versión publicada incorpora mejoras en maniobra de puerto y viento. La hidrología y el oleaje costero ya están integrados en el código y quedan pendientes de publicación según el estado del proyecto del 24 de noviembre.</p>
-            <p>Las pruebas del motor verifican la coherencia y la reproducibilidad. Sigue pendiente contrastar los parámetros y las maniobras con mediciones de embarcaciones reales y con la revisión de instructores.</p>
+            <p>El motor acoplado (maniobra, viento, corriente, marea y oleaje) mueve los ejercicios navegables, las demostraciones y la navegación libre, y la física corre en un proceso aparte del navegador para no frenar el dibujo. Todo ello se prueba en el canal de preproducción del simulador; este sitio no anuncia una versión publicada.</p>
+            <p>El modelo es creíble, no validado: las pruebas del motor verifican la coherencia y la reproducibilidad, no la fidelidad con el barco real. Sigue pendiente contrastar los parámetros y las maniobras con mediciones de embarcaciones reales y con la revisión de instructores.</p>
           </div>
         </div>
       </div>
