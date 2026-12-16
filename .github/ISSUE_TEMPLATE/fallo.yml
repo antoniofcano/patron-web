@@ -1,0 +1,35 @@
+name: Contar un fallo o una duda
+description: Algo no funciona, no se entiende o te ha sorprendido al probar Patrón, SIM o Vessel.
+title: "[Fallo] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta incidencia será pública. No pongas datos personales, correos, nombres reales ni capturas con datos de tu cuenta.
+        Las versiones de trabajo pueden fallar: lo que cuentes nos ayuda a mejorarlas. El modelo es creíble, no validado.
+  - type: dropdown
+    id: producto
+    attributes:
+      label: Producto
+      options: [Patrón SIM, Patrón (estudio), Patrón Vessel, La web de entrada]
+    validations:
+      required: true
+  - type: textarea
+    id: que-hacias
+    attributes:
+      label: Qué estabas haciendo y qué pasó
+      description: En qué pantalla estabas, qué pulsaste y qué esperabas ver.
+    validations:
+      required: true
+  - type: input
+    id: dispositivo
+    attributes:
+      label: Dispositivo y navegador
+      description: Por ejemplo, iPhone con Safari, o portátil con Edge.
+    validations:
+      required: true
+  - type: textarea
+    id: captura
+    attributes:
+      label: Captura (opcional)
+      description: Arrastra una imagen aquí si ayuda. Sin datos personales.
