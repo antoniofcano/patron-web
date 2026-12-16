@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c2a">
+  <meta name="description" content="Cómo ayudar a probar y depurar Patrón: qué probar hoy, con qué dispositivos y cómo contar un fallo. Versión de trabajo, modelo creíble, no validado.">
+  <title>Patrón · Cómo ayudar a probarlo</title>
+  <style>
+    :root { color-scheme: light; --navy:#071c2a; --ink:#142d39; --paper:#f2f4f1; --cyan:#79e0dd; --gold:#f0bd61; --muted:#435d67; --line:#bacccc }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,sans-serif }
+    a { color:inherit; text-underline-offset:.2em }
+    a:focus-visible, summary:focus-visible { outline:3px solid #27878b; outline-offset:4px }
+    h1,h2,h3,p { margin:0 0 1rem }
+    h1,h2 { font-family:Georgia,serif; font-weight:700; line-height:1.04; letter-spacing:-.045em; text-wrap:balance }
+    h1 { font-size:clamp(3rem,7vw,7.3rem); max-width:13ch }
+    h2 { font-size:clamp(2.45rem,5vw,4.5rem); max-width:21ch }
+    h3 { font-size:1.25rem; line-height:1.25 }
+    .wrap { width:min(1140px, calc(100% - 40px)); margin-inline:auto }
+    .dark, header, footer { background:var(--navy); color:#f8f5ec }
+    nav, .actions, .footer-row { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1.5rem }
+    nav, .footer-row { justify-content:space-between; padding-block:1rem }
+    .brand { font-weight:900; letter-spacing:.2em; text-decoration:none; white-space:nowrap }
+    .brand span, .hero strong { color:var(--gold) }
+    .navlinks { display:flex; flex-wrap:wrap; gap:.45rem 1.15rem; font-size:.88rem }
+    .navlinks a { text-decoration:none; color:#c2d8db }
+    .navlinks a:hover { text-decoration:underline }
+    .hero { position:relative; display:grid; min-height:clamp(550px, 82svh, 870px); align-items:center; isolation:isolate; background:#0b2939 }
+    .hero img, .hero::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+    .hero img { object-fit:cover; object-position:65% center }
+    .hero::after { content:""; background:linear-gradient(90deg,#071c2a 0%,#071c2ae0 25%,#071c2a51 69%,#071c2a1c),linear-gradient(0deg,#071c2a 0%,transparent 35%) }
+    .hero-copy { padding-block:5rem }
+    .hero strong { font-weight:inherit }
+    .hero p { max-width:39ch; color:#e0eeeb; font-size:clamp(1.12rem,2vw,1.35rem) }
+    .actions { margin-top:1.6rem }
+    .button { display:inline-block; border:1px solid currentColor; padding:.7rem 1.05rem; border-radius:4px; font-size:.9rem; font-weight:750; text-decoration:none }
+    .button:hover { text-decoration:underline }
+    .primary { background:var(--gold); color:var(--navy); border-color:var(--gold) }
+    section { padding-block:clamp(3.6rem,8vw,7rem) }
+    .eyebrow { color:#24626a; text-transform:uppercase; font-size:.76rem; font-weight:800; letter-spacing:.15em }
+    .dark .eyebrow { color:var(--cyan) }
+    .lead { max-width:57ch; color:var(--muted); font-size:1.15rem }
+    .dark .lead, .dark .muted { color:#c2d8db }
+    .grid, .split { display:grid; gap:1.5rem; margin-top:2rem }
+    .grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .split { grid-template-columns:1fr 1fr; gap:clamp(1.75rem,5vw,5rem); align-items:start }
+    .card { border-top:1px solid var(--line); padding-top:1rem }
+    .card p, .muted { color:var(--muted) }
+    .scenario { background:#103241; border:1px solid #315967; border-radius:6px; padding:clamp(1.15rem,3vw,2rem) }
+    details { padding:.8rem 0; border-top:1px solid #55737c }
+    details:last-child { padding-bottom:0 }
+    details p { margin:.55rem 0 0 }
+    summary { cursor:pointer; font-weight:750; color:var(--cyan) }
+    .workshop { background:#e3eceb }
+    .workshop .physics { margin-top:2rem }
+    .physics { border-top:1px solid var(--line); padding-top:1rem; margin-top:1rem }
+    .note { font-size:.9rem; color:var(--muted); max-width:76ch; margin-top:1.4rem }
+    footer { border-top:1px solid #315967; font-size:.9rem }
+    @media(max-width:760px) {
+      .hero { align-items:end; min-height:0 }
+      .hero img { height:clamp(240px,65vw,440px); object-position:69% 49% }
+      .hero::after { height:clamp(245px,66vw,445px); background:linear-gradient(0deg,#0b2939 1%,transparent 42%) }
+      .hero-copy { padding-block:clamp(190px,51vw,350px) 2.75rem }
+      .split,.grid { grid-template-columns:1fr }
+    }
+  </style>
+<link rel="stylesheet" href="./assets/site-nav.css">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="site-nav" aria-label="Navegación de Patrón">
+    <a class="site-brand" href="./" aria-label="Patrón, inicio">PATRÓN</a>
+    <ul class="site-links">
+      <li><a href="./">Inicio</a></li>
+      <li><a href="./metodo.html">Patrón Estudio</a></li>
+      <li><a href="./sim.html">Patrón SIM</a></li>
+      <li><a href="./vessel.html">Patrón Vessel</a></li>
+      <li><a href="./ayuda.html" aria-current="page">Cómo ayudar</a></li>
+    </ul>
+  </nav>
+</header><div class="site-section-nav"><nav class="site-section-inner" aria-label="Secciones de Cómo ayudar">
+    <a href="#que-probar">Qué probar</a>
+    <a href="#dispositivos">Dispositivos</a>
+    <a href="#contar-fallo">Contar un fallo</a>
+    <a href="#que-esperamos">Qué esperamos</a>
+  </nav></div>
+  <main>
+    <div class="hero dark" style="min-height:0">
+      <div class="wrap hero-copy" style="padding-block:4rem 3.5rem">
+        <p class="eyebrow">Cómo ayudar</p>
+        <h1 style="max-width:16ch">Ayúdanos a <strong>probarlo.</strong></h1>
+        <p>Estás viendo una versión de trabajo. Puede fallar, y eso es justo lo que necesitamos encontrar. Con unos minutos de uso y un aviso claro nos ayudas mucho.</p>
+        <div class="actions"><a class="button primary" href="#que-probar">Qué probar hoy</a><a class="button" href="#contar-fallo">Cómo contar un fallo</a></div>
+      </div>
+    </div>
+
+    <section id="que-probar"><div class="wrap">
+      <!-- Fuentes: sim.html y vessel.html de este repo; patron-sim/docs/ESTADO.md (preproducción). -->
+      <p class="eyebrow">Qué probar hoy</p>
+      <h2>Elige un producto y úsalo como lo usarías tú.</h2>
+      <p class="lead">No hace falta probarlo todo: con uno ya ayudas. Ojo: lo que hagas aquí puede perderse.</p>
+      <div class="grid">
+        <article class="card"><p class="eyebrow">Preproducción</p><h3>Patrón SIM</h3><p>Haz la primera salida guiada. Después prueba un ejercicio, por ejemplo el de atraque, fijándote en los mandos, la cámara y los textos, no en si la maniobra es la que harías tú. Si te apetece, mira la visita 3D de un puerto o elige otro barco en «Mi barco» y mira si el ejercicio cambia de forma razonable (es un modelo aproximado de su tipo, no de tu barco).</p><p><a href="https://sim.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir SIM (otra pestaña) ↗</a></p></article>
+        <article class="card"><p class="eyebrow">Piloto</p><h3>Patrón Estudio</h3><p>Haz la sesión del día (unos minutos de estudio guiado), como si estudiaras de verdad. Fíjate en si se entiende qué te pide cada paso y si el ritmo te cansa o te aburre.</p><p><a href="https://patron.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir Estudio ↗</a></p></article>
+        <article class="card"><p class="eyebrow">En desarrollo</p><h3>Patrón Vessel</h3><p>Recorre el catálogo. Abre la ficha de un barco, gíralo en 3D y comprueba que cada dato indica su fuente (de dónde sale). Avisa si algo no cuadra con lo que ves.</p><p><a href="https://vessel.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir el catálogo ↗</a></p></article>
+      </div>
+    </div></section>
+
+    <section class="workshop" id="dispositivos"><div class="wrap">
+      <p class="eyebrow">Dispositivos</p>
+      <h2>Cuantos más distintos, mejor.</h2>
+      <p class="lead">Dinos siempre con qué has probado. Lo que menos hemos probado (móvil, tableta, mandos) es donde más nos ayudas.</p>
+      <div class="grid">
+        <article class="card"><h3>Ordenador</h3><p>Es donde más hemos probado, con un navegador de escritorio. Sirve cualquiera reciente. Si usas uno poco habitual, dínoslo.</p></article>
+        <article class="card"><h3>Móvil: iPhone y Android</h3><p>Es lo que menos hemos visto. Nos interesa si el simulador va fluido, si los mandos se tocan bien y si el texto se lee. Prueba en vertical y en apaisado.</p></article>
+        <article class="card"><h3>Tableta y mandos</h3><p>Apenas las hemos probado. Si tienes una tableta, o un mando de juego o teclado conectado, ensaya con ellos y cuéntanos qué tal.</p></article>
+      </div>
+      <p class="note">Hasta ahora las visitas 3D y los ejercicios se han probado en navegador de escritorio. Móviles, tabletas y mandos están sin probar.</p>
+    </div></section>
+
+    <section id="contar-fallo"><div class="wrap">
+      <p class="eyebrow">Contar un fallo</p>
+      <h2>Cuéntalo con tres cosas.</h2>
+      <p class="lead">Un aviso corto y claro vale más que uno largo. No hace falta saber por qué falla.</p>
+      <div class="grid">
+        <article class="card"><h3>Qué hacías y dónde</h3><p>Qué estabas haciendo, en qué producto (SIM, Estudio o Vessel) y en qué pantalla. Qué esperabas y qué pasó.</p></article>
+        <article class="card"><h3>Con qué lo viste</h3><p>El dispositivo (móvil, tableta u ordenador) y el navegador. Si puedes, añade una captura de pantalla.</p></article>
+        <article class="card"><h3>Qué NO enviar</h3><p>Ningún dato personal ni de tu cuenta: ni correo, ni contraseñas, ni enlaces de sesión. Si sale en la captura, tápalo antes de enviarla.</p></article>
+      </div>
+      <p class="note" style="font-size:1.05rem"><strong>Dónde avisar.</strong> Hay dos vías, según quién seas.</p>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <article class="card"><h3>Si no eres técnico</h3><p>Rellena un formulario sencillo, sin cuenta: <mark>[URL DEL FORMULARIO POR DEFINIR]</mark></p></article>
+        <article class="card"><h3>Si tienes cuenta de GitHub</h3><p>Abre una incidencia (Issue) en el repositorio: <mark>[URL DE ISSUES POR DEFINIR]</mark></p></article>
+      </div>
+      <p class="note">En ambas, no pongas datos personales y revisa que la captura no muestre nombres. Mientras no estén las direcciones, cuéntalo a quien te haya invitado a probar.</p>
+    </div></section>
+
+    <section class="dark" id="que-esperamos"><div class="wrap split">
+      <div>
+        <p class="eyebrow">Qué esperamos de ti</p>
+        <h2>Pruébalo como lo usarías tú.</h2>
+      </div>
+      <div>
+        <h3>Sí</h3>
+        <ul>
+          <li>Que uses el producto con naturalidad y nos digas dónde te pierdes o se rompe.</li>
+          <li>Que nos cuentes qué te ha parecido raro, aunque no sepas si es un fallo.</li>
+        </ul>
+        <h3>No</h3>
+        <ul>
+          <li>No es una validación náutica ni un curso. El simulador es creíble, no validado: aún no está comprobado con barcos reales.</li>
+          <li>No sustituye a un instructor ni a las prácticas reglamentarias.</li>
+          <li>No hace falta que juzgues si una maniobra es correcta en la práctica real: los textos y ejercicios todavía no han sido revisados por instructores [SUPUESTO: revisión prevista, sin fecha]. Cada barco real se comporta distinto, así que lo que aprendas aquí no se traslada tal cual al tuyo.</li>
+        </ul>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><nav class="site-footer-links" aria-label="Seguir explorando Patrón"><a href="./">Inicio</a><a href="./metodo.html">Patrón Estudio</a><a href="./sim.html">Patrón SIM</a><a href="./vessel.html">Patrón Vessel</a><a href="./ayuda.html">Cómo ayudar</a></nav></div></footer>
+</body>
+</html>

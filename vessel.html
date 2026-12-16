@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c2a">
+  <meta name="description" content="Patrón Vessel: el catálogo de embarcaciones de Patrón, con ficha, modelo 3D y datos con la fuente de cada cifra. Doce barcos, seis a vela y seis a motor, que también se ven en Patrón SIM.">
+  <title>Patrón Vessel · Conoce el barco antes de subir a bordo</title>
+  <style>
+    :root { color-scheme: light; --navy:#071c2a; --ink:#142d39; --paper:#f2f4f1; --cyan:#79e0dd; --gold:#f0bd61; --muted:#435d67; --line:#bacccc }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,sans-serif }
+    a { color:inherit; text-underline-offset:.2em }
+    a:focus-visible, summary:focus-visible { outline:3px solid #27878b; outline-offset:4px }
+    h1,h2,h3,p { margin:0 0 1rem }
+    h1,h2 { font-family:Georgia,serif; font-weight:700; line-height:1.04; letter-spacing:-.045em; text-wrap:balance }
+    h1 { font-size:clamp(3rem,7vw,7.3rem); max-width:13ch }
+    h2 { font-size:clamp(2.45rem,5vw,4.5rem); max-width:21ch }
+    h3 { font-size:1.25rem; line-height:1.25 }
+    .wrap { width:min(1140px, calc(100% - 40px)); margin-inline:auto }
+    .dark, header, footer { background:var(--navy); color:#f8f5ec }
+    nav, .actions, .footer-row { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1.5rem }
+    nav, .footer-row { justify-content:space-between; padding-block:1rem }
+    .brand { font-weight:900; letter-spacing:.2em; text-decoration:none; white-space:nowrap }
+    .brand span, .hero strong { color:var(--gold) }
+    .navlinks { display:flex; flex-wrap:wrap; gap:.45rem 1.15rem; font-size:.88rem }
+    .navlinks a { text-decoration:none; color:#c2d8db }
+    .navlinks a:hover { text-decoration:underline }
+    .hero { position:relative; display:grid; min-height:clamp(550px, 82svh, 870px); align-items:center; isolation:isolate; background:#0b2939 }
+    .hero img, .hero::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+    .hero img { object-fit:cover; object-position:65% center }
+    .hero::after { content:""; background:linear-gradient(90deg,#071c2a 0%,#071c2ae0 25%,#071c2a51 69%,#071c2a1c),linear-gradient(0deg,#071c2a 0%,transparent 35%) }
+    .hero-copy { padding-block:5rem }
+    .hero { min-height:clamp(420px,62svh,620px) }
+    .hero strong { font-weight:inherit }
+    .hero p { max-width:39ch; color:#e0eeeb; font-size:clamp(1.12rem,2vw,1.35rem) }
+    .actions { margin-top:1.6rem }
+    .button { display:inline-block; border:1px solid currentColor; padding:.7rem 1.05rem; border-radius:4px; font-size:.9rem; font-weight:750; text-decoration:none }
+    .button:hover { text-decoration:underline }
+    .primary { background:var(--gold); color:var(--navy); border-color:var(--gold) }
+    section { padding-block:clamp(3.6rem,8vw,7rem) }
+    .eyebrow { color:#24626a; text-transform:uppercase; font-size:.76rem; font-weight:800; letter-spacing:.15em }
+    .dark .eyebrow { color:var(--cyan) }
+    .lead { max-width:57ch; color:var(--muted); font-size:1.15rem }
+    .dark .lead, .dark .muted { color:#c2d8db }
+    .grid, .split { display:grid; gap:1.5rem; margin-top:2rem }
+    .grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .split { grid-template-columns:1fr 1fr; gap:clamp(1.75rem,5vw,5rem); align-items:start }
+    .card { border-top:1px solid var(--line); padding-top:1rem }
+    .card p, .muted { color:var(--muted) }
+    .scenario { background:#103241; border:1px solid #315967; border-radius:6px; padding:clamp(1.15rem,3vw,2rem) }
+    details { padding:.8rem 0; border-top:1px solid #55737c }
+    details:last-child { padding-bottom:0 }
+    details p { margin:.55rem 0 0 }
+    summary { cursor:pointer; font-weight:750; color:var(--cyan) }
+    .workshop { background:#e3eceb }
+    .workshop .physics { margin-top:2rem }
+    .physics { border-top:1px solid var(--line); padding-top:1rem; margin-top:1rem }
+    .note { font-size:.9rem; color:var(--muted); max-width:76ch; margin-top:1.4rem }
+    footer { border-top:1px solid #315967; font-size:.9rem }
+    @media(max-width:760px) {
+      .hero { align-items:end; min-height:0 }
+      .hero img { height:clamp(240px,65vw,440px); object-position:69% 49% }
+      .hero::after { height:clamp(245px,66vw,445px); background:linear-gradient(0deg,#0b2939 1%,transparent 42%) }
+      .hero-copy { padding-block:clamp(190px,51vw,350px) 2.75rem }
+      .split,.grid { grid-template-columns:1fr }
+    }
+  </style>
+<link rel="stylesheet" href="./assets/site-nav.css">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="site-nav" aria-label="Navegación de Patrón">
+    <a class="site-brand" href="./" aria-label="Patrón, inicio">PATRÓN</a>
+    <ul class="site-links">
+      <li><a href="./">Inicio</a></li>
+      <li><a href="./metodo.html">Patrón Estudio</a></li>
+      <li><a href="./sim.html">Patrón SIM</a></li>
+      <li><a href="./vessel.html" aria-current="page">Patrón Vessel</a></li>
+      <li><a href="./ayuda.html">Cómo ayudar</a></li>
+    </ul>
+  </nav>
+</header><div class="site-section-nav"><nav class="site-section-inner" aria-label="Secciones de Vessel">
+        <a href="#que-es">Qué es</a>
+        <a href="#flota">Qué barcos</a>
+        <a href="#sim">Cómo lo usa SIM</a>
+        <a href="#para-quien">Para quién</a>
+        <a href="#rigor">Cómo se documenta</a>
+      </nav></div>
+  <main>
+    <!-- Fuentes de este texto: patron-vessel/README.md, docs/registry/estado-publicado.md y docs/ESTADO-1-0-rc.md; patron-sim/CHANGELOG.md (16-dic-2026). -->
+    <div class="hero dark">
+      <!-- IMAGEN: captura 3D de un velero de la flota, de día y a tres cuartos de proa, ancha (3:2, 1440 × 960, webp ≤ 120 KB), sin nombre de barco visible en el casco ni gente. Si no hay imagen, el hero funciona con el fondo liso. Al poner la imagen, añade <img src="./assets/vessel-hero.webp" width="1440" height="960" alt="" fetchpriority="high"> (decorativa, alt vacío). -->
+      <div class="wrap hero-copy">
+        <h1>Conoce el barco. <strong>Antes de subir a bordo.</strong></h1>
+        <p>Patrón Vessel es el catálogo de barcos de Patrón. Cada uno tiene su ficha, su modelo 3D y la fuente de cada dato. Son los barcos que ves en el simulador.</p>
+        <div class="actions">
+          <a class="button primary" href="https://vessel.canoydamas.es/">Abrir el catálogo ↗</a>
+          <a class="button" href="#sim">Cómo lo usa SIM</a>
+        </div>
+        <p class="muted" style="margin-top:1.4rem;font-size:.9rem">En desarrollo. El catálogo web es una demostración; los modelos son de referencia, no réplicas certificadas de un barco concreto.</p>
+      </div>
+    </div>
+
+    <section id="que-es"><div class="wrap">
+      <p class="eyebrow">Qué es</p>
+      <h2>Un barco, documentado una sola vez.</h2>
+      <p class="lead">Cuando aprendes a navegar, usas barcos que nunca has visto por dentro. Vessel reúne lo que se sabe de cada uno, ordenado y con su procedencia.</p>
+      <div class="grid">
+        <article class="card"><h3>Una ficha</h3><p>Qué barco es, de qué variante hablamos, su historia y sus medidas, con unidades claras y las referencias de donde sale cada dato.</p></article>
+        <article class="card"><h3>Un modelo 3D</h3><p>Lo puedes girar y acercar. En los paquetes más recientes el modelo viene dividido en partes con nombre, como casco, cubierta y equipos, para reconocerlas una a una.</p></article>
+        <article class="card"><h3>Datos con fuente</h3><p>Cada cifra dice de dónde sale y cuánta incertidumbre tiene. Lo estimado se marca como estimado; nada se presenta como medido si no lo está.</p></article>
+      </div>
+    </div></section>
+
+    <section class="workshop" id="flota"><div class="wrap">
+      <!-- Cifra: 12 paquetes en el Registry público (patron-vessel, docs/registry/estado-publicado.md, 8-dic-2026; Sim los cuenta igual en CHANGELOG, 16-dic-2026). Reparto 6 a vela / 6 a motor contado a mano sobre esa lista: un catamarán y cinco monocascos; cuatro lanchas, una semirrígida y un yate con flybridge. -->
+      <p class="eyebrow">Qué barcos</p>
+      <h2>Doce embarcaciones, de la lancha al catamarán.</h2>
+      <p class="lead">La flota publicada hoy tiene doce barcos: seis veleros (cinco monocascos de distinto tamaño y un catamarán) y seis a motor (cuatro lanchas, una semirrígida y un yate con flybridge).</p>
+      <div class="grid">
+        <article class="card"><h3>Veleros</h3><p>Desde un velero ligero para aprender hasta un crucero de familia y un catamarán. Algunos llevan un perfil de velas ilustrativo, que SIM usa en la escuela de vela.</p></article>
+        <article class="card"><h3>A motor</h3><p>Lanchas abiertas y con cabina, una semirrígida y un yate con flybridge. Para practicar maniobras de puerto con el barco que más se parece al tuyo.</p></article>
+        <article class="card"><h3>Una colección que crece</h3><p>Entra solo lo que tiene la documentación y los derechos en regla. El catálogo prevé también una línea de clásicos, sujeta a esa misma condición.</p></article>
+      </div>
+      <p class="note">Los nombres de modelo y astillero, y lo que se sabe de sus derechos, están en cada ficha del catálogo. Un modelo de referencia no es la réplica exacta de ninguna unidad: ningún modelo visual está certificado como fiel a un barco concreto.</p>
+    </div></section>
+
+    <section class="dark" id="sim"><div class="wrap split">
+      <div>
+        <p class="eyebrow">Vessel y Patrón SIM</p>
+        <h2>El barco del catálogo es el que sale en el simulador.</h2>
+        <p class="lead">SIM lee los barcos de Vessel por versión y los pone en el agua: amarrados en los puertos, a tu mando o a la vista en «Mi barco».</p>
+      </div>
+      <div class="scenario">
+        <h3>Qué puedes hacer con un barco de Vessel en SIM</h3>
+        <details open><summary>Practicar con él</summary><p>Los ejercicios se adaptan al barco que elijas. Un barco que no cabe en una plaza, como el yate más grande, no se pone en esa plaza.</p></details>
+        <details><summary>Reconocer sus partes</summary><p>El ejercicio «Las partes del barco» usa las partes con nombre del modelo: resalta las partes que de verdad lleva y pregunta solo por ellas. No sustituye a verlas en un barco real.</p></details>
+        <details><summary>Verlo por dentro</summary><p>En los barcos con interior, puedes quitar la cubierta y recorrer salón, cocina, camarotes o sala de máquinas. El interior es orientativo y supuesto. Esta función está en la versión de trabajo de SIM, aún sin desplegar.</p></details>
+        <details><summary>Navegar a vela</summary><p>En los veleros con perfil de velas, la escuela de vela usa ese perfil. Es ilustrativo, no una polar ni una calibración.</p></details>
+      </div>
+    </div></section>
+
+    <section id="para-quien"><div class="wrap">
+      <p class="eyebrow">Para quién</p>
+      <h2>Para quien quiere saber cómo es un barco.</h2>
+      <div class="grid">
+        <article class="card"><h3>Si estás aprendiendo</h3><p>Reconoce las partes de un barco antes de pisarlo y compara el que vas a usar con otro. Un neófito no necesita saber de barcos para empezar.</p></article>
+        <article class="card"><h3>Si ya navegas</h3><p>Echa un vistazo al barco que te interesa, recorre su cubierta y sus sistemas, y vuelve cuando quieras a la ficha.</p></article>
+        <article class="card"><h3>Si enseñas</h3><p>Enseña a tus alumnos el barco en pantalla, parte a parte, antes de la clase a bordo. El criterio pedagógico sigue siendo tuyo.</p></article>
+      </div>
+    </div></section>
+
+    <section class="workshop" id="rigor"><div class="wrap">
+      <!-- Fuente: patron-vessel/README.md, «Principios» y «Clasificación y derechos»; docs/ESTADO-1-0-rc.md, «Qué no es». -->
+      <p class="eyebrow">Cómo se documenta</p>
+      <h2>Cada dato, con su fuente.</h2>
+      <div class="split physics">
+        <div>
+          <h3>Lo que se cuida</h3>
+          <ul>
+            <li>Una fuente por dato, y la versión y la variante del barco bien identificadas.</li>
+            <li>Unidades del Sistema Internacional, sin perder el dato original.</li>
+            <li>La incertidumbre se ve; ninguna estimación se presenta como medición.</li>
+            <li>No se redistribuyen planos, imágenes ni manuales sin autorización.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lo que todavía no es</h3>
+          <p>Las velas, el motor y la flotación de los modelos no están medidos en un barco real: son ilustrativos o estimados, con su fuente. Ningún instructor ha revisado todavía esos parámetros. Un barco de Vessel en SIM sirve para practicar decisiones, no para predecir cómo se portará tu barco.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="dark"><div class="wrap split">
+      <div><p class="eyebrow">Siguiente paso</p><h2>Elige un barco y míralo.</h2></div>
+      <div>
+        <p class="lead">Abre el catálogo y recorre la flota, o entra en SIM y practica con el barco que prefieras.</p>
+        <div class="actions">
+          <a class="button primary" href="https://vessel.canoydamas.es/">Abrir el catálogo ↗</a>
+          <a class="button" href="./sim.html">Ver Patrón SIM</a>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><nav class="site-footer-links" aria-label="Seguir explorando Patrón"><a href="./">Inicio</a><a href="./metodo.html">Patrón Estudio</a><a href="./sim.html">Patrón SIM</a><a href="./vessel.html">Patrón Vessel</a><a href="./ayuda.html">Cómo ayudar</a></nav></div></footer>
+</body>
+</html>

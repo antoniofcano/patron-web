@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071c2a">
-  <meta name="description" content="Aprende a navegar desde cero, practica maniobras y vela en 3D con Patrón SIM. Entrenamiento náutico interactivo en el navegador.">
+  <meta name="description" content="Ensaya maniobras y vela en 3D con Patrón SIM, también si nunca has llevado un barco. Entrenamiento náutico interactivo en el navegador.">
   <title>Patrón SIM · Antes de salir a navegar</title>
   <style>
     :root { color-scheme: light; --navy:#071c2a; --ink:#142d39; --paper:#f2f4f1; --cyan:#79e0dd; --gold:#f0bd61; --muted:#435d67; --line:#bacccc }
@@ -75,15 +75,18 @@
       <li><a href="./">Inicio</a></li>
       <li><a href="./metodo.html">Patrón Estudio</a></li>
       <li><a href="./sim.html" aria-current="page">Patrón SIM</a></li>
-      <li><a href="./inversores.html">Inversores</a></li>
+      <li><a href="./vessel.html">Patrón Vessel</a></li>
+      <li><a href="./ayuda.html">Cómo ayudar</a></li>
     </ul>
   </nav>
 </header><div class="site-section-nav"><nav class="site-section-inner" aria-label="Secciones de SIM">
         <a href="#tu-recorrido">Tu recorrido</a>
         <a href="#ejercicios">Ejercicios</a>
+        <a href="#puertos">Puertos y visitas</a>
         <a href="#escuela-vela">Escuela de vela</a>
         <a href="#instructores">Instructores</a>
         <a href="#ejercicio-editorial">Diseño de ejercicios</a>
+        <a href="#barcos">Barcos de Vessel</a>
         <a href="#fisica">Física y evaluación</a>
         <a href="#novedades">Novedades</a>
         <a href="#desarrollo-fisica">Desarrollo del motor</a>
@@ -93,29 +96,61 @@
     <div class="hero dark">
       <img src="./assets/sim-hero.webp" width="1440" height="960" alt="" fetchpriority="high">
       <div class="wrap hero-copy">
-        <h1>Aprende a navegar. <strong>Antes de salir al agua.</strong></h1>
-        <p>Tu primera salida, tus próximas maniobras y tu aprendizaje a vela. Un entorno interactivo en 3D para ensayar decisiones, entender el barco y repetir sin prisas. Disponible en preproducción; modelo creíble, no validado.</p>
+        <h1>Ensaya la maniobra. <strong>Antes de salir al agua.</strong></h1>
+        <p>Tu primera salida, tus próximas maniobras y tu aprendizaje a vela. Un entorno interactivo en 3D para ensayar decisiones, entender el barco y repetir sin prisas, con puertos reconocibles y barcos del catálogo de Patrón Vessel. Disponible en versión de pruebas (preproducción); modelo creíble, no validado.</p>
         <div class="actions">
-          <a class="button primary" href="https://patron-sim-app.web.app/">Abrir el simulador ↗</a>
+          <a class="button primary" href="https://sim.canoydamas.es/">Abrir el simulador ↗</a>
           <a class="button" href="#tu-recorrido">Elige tu recorrido</a>
         </div>
       </div>
     </div>
 
-    <section id="tu-recorrido"><div class="wrap"><p class="eyebrow">Una plataforma · Diferentes necesidades</p><h2>¿Desde dónde partes?</h2><div class="grid"><article class="card"><h3>Nunca he llevado un barco</h3><p>Reconoce los mandos y realiza una primera salida guiada antes de afrontar un reto por tu cuenta.</p><a href="https://patron-sim-app.web.app/">Comenzar en SIM ↗</a></article><article class="card"><h3>Tengo el título y quiero practicar</h3><p>Ensaya atraques, salidas, fondeo y decisiones de navegación; repite y revisa tu maniobra.</p><a href="#maniobra">Ver una maniobra</a></article><article class="card"><h3>Quiero aprender o mejorar a vela</h3><p>Entiende el viento, el trimado y los cambios de rumbo con un itinerario progresivo.</p><a href="#escuela-vela">Descubrir la escuela</a></article></div><p class="note">No hace falta contratar Patrón Estudio. SIM está en preproducción, sin oferta de pago anunciada.</p></div></section><section id="ejercicios">
+    <section id="tu-recorrido"><div class="wrap"><p class="eyebrow">Una plataforma · Diferentes necesidades</p><h2>¿Desde dónde partes?</h2><div class="grid"><article class="card"><h3>Nunca he llevado un barco</h3><p>Reconoce los mandos y realiza una primera salida guiada antes de afrontar un reto por tu cuenta.</p><a href="https://sim.canoydamas.es/">Comenzar en SIM ↗</a></article><article class="card"><h3>Tengo el título y quiero practicar</h3><p>Ensaya atraques, salidas, fondeo y decisiones de navegación; repite y revisa tu maniobra.</p><a href="#maniobra">Ver una maniobra</a></article><article class="card"><h3>Quiero aprender o mejorar a vela</h3><p>Entiende el viento, el trimado y los cambios de rumbo con un itinerario progresivo.</p><a href="#escuela-vela">Descubrir la escuela</a></article></div><p class="note">No hace falta contratar Patrón Estudio. SIM está en preproducción: puede cambiar.</p></div></section><section id="ejercicios">
       <div class="wrap">
         <p class="eyebrow">Catálogo de ejercicios</p>
         <h2>De la cubierta a mar abierto.</h2>
-        <p class="lead">Cada ejercicio parte de una situación concreta. Puedes reconocer el barco antes de zarpar, ensayar una maniobra en puerto o decidir qué hacer cuando aparece otro buque.</p>
+        <!-- Cifras: 75 ejercicios y 56 demostraciones; patron-sim/packages/contenido/datos (recuento de ficheros, 16-dic-2026) y docs/ESTADO.md. -->
+        <p class="lead">Hay 75 ejercicios y 56 demostraciones. Cada ejercicio parte de una situación concreta: reconocer el barco antes de zarpar, ensayar una maniobra en puerto o decidir qué hacer cuando aparece otro buque.</p>
         <div class="grid">
           <article class="card"><h3>Conoce el barco</h3><p>Recorre un crucero por niveles, localiza la sentina y los grifos de fondo, o explora cómo gobierna la pala con arrancada.</p></article>
           <article class="card"><h3>Maniobra en puerto</h3><p>Atraca de costado, de proa o de popa, con finger o con muerto, y sal de la plaza, con tripulante o en solitario. Prepara las defensas y decide qué cabo dar primero.</p></article>
-          <article class="card"><h3>Fondea y navega</h3><p>Fondea en una cala con brisa, sigue un canal balizado, recoge a una persona que cae al agua o resuelve un cruce de noche por las luces del otro buque. El catálogo incluye ejercicios en Chipiona y en Gelves, con el puerto y el río reconocibles.</p></article>
+          <article class="card"><h3>Fondea y navega</h3><p>Fondea en una cala con brisa, sigue un canal balizado, recoge a una persona que cae al agua o resuelve un cruce de noche por las luces del otro buque. Hay ejercicios en Gelves, Chipiona y Aguadulce, con el puerto reconocible.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="workshop" id="escuela-vela"><div class="wrap"><p class="eyebrow">Escuela de vela</p><h2>Del viento a tu primera virada.</h2><p class="lead">Once lecciones a bordo y una familiarización con el velero, según el inventario técnico de diciembre. Aprende una decisión cada vez.</p><div class="grid"><article class="card"><h3>Lee el viento</h3><p>Reconoce de dónde llega, orza y arriba, y entiende cómo cambia la vela.</p></article><article class="card"><h3>Trimado y rumbo</h3><p>Caza y lasca, observa el flameo y practica ceñida, través y largo.</p></article><article class="card"><h3>Cambia de rumbo</h3><p>Practica viradas, trasluchadas y navegación hacia una boya con ayudas progresivas.</p></article></div><p class="note">La escuela está en desarrollo y requiere revisión humana. No sustituye clases a bordo; el modelo no permite representar con fidelidad todas las condiciones de viento.</p><div class="actions"><a class="button primary" href="https://patron-sim-app.web.app/">Explorar SIM ↗</a></div></div></section><section class="workshop" id="ejercicio-editorial">
+    <section id="puertos">
+      <div class="wrap">
+        <!-- Fuente: patron-sim/docs/ESTADO.md (visitas de Gelves y Aguadulce, 15-dic-2026; ADR 0198 y 0200) y CHANGELOG «No publicado» (planos, ADR 0206). -->
+        <p class="eyebrow">Puertos y visitas guiadas</p>
+        <h2>Conoce el puerto antes de entrar.</h2>
+        <p class="lead">Gelves y Aguadulce tienen una visita 3D guiada de unos 90 segundos, al atardecer. Son puertos para practicar, no para navegar con ellos. Los rótulos dicen de dónde sale cada dato.</p>
+        <div class="grid">
+          <article class="card"><h3>Una visita, siete paradas</h3><p>Llegas por el agua, recorres bocana, pantalanes y servicios y terminas a vista de pájaro. Puedes pausar, saltar de parada en parada o mirar libre. Hay una versión de 30 segundos.</p></article>
+          <article class="card"><h3>La ficha del puerto</h3><p>Plano aéreo y puntos de interés: qué hay y dónde. Algunos elementos son deducciones de una foto aérea (ortofoto) y están marcados «por confirmar».</p></article>
+          <article class="card"><h3>El plano de la maniobra <span class="muted">· versión de trabajo</span></h3><p>Antes de atracar, ves el recorrido orientativo sobre el plano del sitio, con el viento y la corriente del escenario. Las maniobras sin puerto concreto llevan un esquema.</p></article>
+        </div>
+        <p class="note">Los puertos son para practicar, no cartas para navegar. Los recorridos de los planos son orientativos y no los ha revisado todavía un instructor. Las visitas se han visto en un navegador de escritorio; falta probarlas en móviles y tabletas.</p>
+      </div>
+    </section>
+
+    <section class="workshop" id="barcos">
+      <div class="wrap">
+        <!-- Fuente: patron-sim/CHANGELOG.md («Ver por dentro», «Las partes del barco», «Cuatro barcos de Vessel en su versión 1.10») y patron-vessel/docs/registry/estado-publicado.md (12 paquetes). -->
+        <p class="eyebrow">Barcos de Patrón Vessel</p>
+        <h2>Elige un barco y practica con él.</h2>
+        <p class="lead">Los barcos de SIM vienen del catálogo de <a href="./vessel.html">Patrón Vessel</a>: doce embarcaciones, a vela y a motor. Aparecen amarradas en los puertos y las puedes elegir en «Mi barco». Los ejercicios se adaptan al barco elegido.</p>
+        <div class="grid">
+          <article class="card"><h3>Reconoce sus partes</h3><p>El ejercicio «Las partes del barco» usa las partes con nombre de cada modelo, resalta lo que el barco de verdad lleva y pregunta solo por eso.</p></article>
+          <article class="card"><h3>Míralo por dentro <span class="muted">· versión de trabajo</span></h3><p>En los barcos con interior puedes quitar la cubierta y recorrer salón, cocina, camarotes y sala de máquinas. El interior es orientativo y supuesto.</p></article>
+          <article class="card"><h3>Con sus velas, si las tiene</h3><p>Algunos veleros llevan un perfil de velas que usa la escuela de vela. Es ilustrativo, no una calibración.</p></article>
+        </div>
+        <p class="note">Un barco que no cabe en una plaza, como el yate más grande, no se pone en ella. Los datos de velas, motor y flotación son ilustrativos o estimados, y ningún instructor los ha revisado: sirven para practicar decisiones, no para predecir tu barco.</p>
+      </div>
+    </section>
+
+    <section class="workshop" id="escuela-vela"><div class="wrap"><p class="eyebrow">Escuela de vela</p><h2>Del viento a tu primera virada.</h2><p class="lead">Once lecciones a bordo, de lo concreto a lo abstracto. Aprende una decisión cada vez.</p><div class="grid"><article class="card"><h3>Lee el viento</h3><p>Reconoce de dónde llega el viento, aprende a orzar (acercar la proa al viento) y a arribar (alejarla), y mira cómo cambia la vela.</p></article><article class="card"><h3>Trimado y rumbo</h3><p>Caza y lasca la escota hasta que la vela deje de flamear, y practica ceñida, través y largo.</p></article><article class="card"><h3>Cambia de rumbo</h3><p>Practica viradas, trasluchadas y navegación hacia una boya con ayudas progresivas.</p></article></div><!-- Fuente: ESTADO.md (11 lecciones; revisadas por tres modelos, no por personas; sin rizos, con 27 nudos el modelo no vale). -->
+<p class="note">La escuela está en desarrollo. Sus lecciones se han revisado con modelos de lenguaje; falta la revisión de un regatista y un instructor. No sustituye clases a bordo. No se practica a tomar rizos (reducir vela), así que no sirve para viento fuerte: en la práctica real se riza antes de que haga falta. Tampoco representa con fidelidad todas las condiciones de viento.</p><div class="actions"><a class="button primary" href="https://sim.canoydamas.es/">Explorar SIM ↗</a></div></div></section><section class="workshop" id="ejercicio-editorial">
       <div class="wrap">
         <p class="eyebrow">Patrón Exercises · Arquitectura propuesta</p>
         <h2>El ejercicio define qué practicas. El motor simula lo que haces.</h2>
@@ -164,7 +199,7 @@
           <div>
             <h3>Qué comprueba el atraque por babor</h3>
             <ul>
-              <li>Que termines en el amarre asignado, paralelo al muelle y por debajo de 0,3 nudos.</li>
+              <li>Que termines parado (por debajo de 0,3 nudos), paralelo al muelle y en el amarre asignado.</li>
               <li>Que dejes dados los largos de proa y popa y el spring de centro.</li>
               <li>Que completes la maniobra sin golpes por encima de un toque.</li>
             </ul>
@@ -174,7 +209,8 @@
       </div>
     </section>
 
-    <section id="novedades" aria-labelledby="novedades-titulo"><div class="wrap"><p class="eyebrow">Estado documentado · 11–13 de diciembre de 2026</p><h2 id="novedades-titulo">Más formas de aprender y practicar.</h2><p class="lead">Inventario técnico del 11 de diciembre: 75 ejercicios, 56 demostraciones, 24 escenarios y 9 zonas. La candidata 1.0.0-rc.1 está etiquetada y existen incrementos posteriores en preproducción; no es un lanzamiento comercial.</p><div class="grid"><article class="card"><h3>Primera salida y derrotero</h3><p>Entrada para principiantes, itinerarios por nivel y práctica con o sin ayuda.</p></article><article class="card"><h3>Puertos y travesías</h3><p>Gelves, Chipiona y la barra de Sanlúcar; travesía Chipiona–Gelves en ambos sentidos y escenarios de costa. No son cartas para navegación real.</p></article><article class="card"><h3>Tu propia maniobra</h3><p>Ejercicios adaptados al barco compatible, grabación y revisión de decisiones; perfiles de Vessel adoptados por versión.</p></article></div><p class="note">Recuentos documentales, no certificación: las pruebas automáticas y las revisiones por modelos no sustituyen a instructores humanos, mediciones reales ni pruebas completas en dispositivos. Las novedades del CHANGELOG sin publicar no se anuncian como desplegadas.</p></div></section>
+    <section id="novedades" aria-labelledby="novedades-titulo"><div class="wrap"><p class="eyebrow">Estado documentado · 16 de diciembre de 2026</p><h2 id="novedades-titulo">Qué hay hoy en el simulador.</h2><p class="lead"><!-- Cifras: recuento de ficheros de patron-sim/packages/contenido/datos el 16-dic-2026 (75 ejercicios, 56 demostraciones, 24 escenarios, 21 actividades, 9 zonas) y docs/ESTADO.md (rc.1 etiquetada el 9-dic-2026). -->
+75 ejercicios, 56 demostraciones, 24 escenarios, 21 actividades de navegación y 9 zonas. La candidata 1.0.0-rc.1 está etiquetada (9 de diciembre) y hay trabajo posterior en la versión de desarrollo; no es un lanzamiento comercial.</p><div class="grid"><article class="card"><h3>Primera salida y derrotero</h3><p>Entrada para principiantes, itinerarios por nivel y práctica con o sin ayuda.</p></article><article class="card"><h3>Puertos y travesías</h3><p>Gelves, Chipiona, Aguadulce y San José, la barra de Sanlúcar y la travesía Chipiona–Gelves en ambos sentidos. No son cartas para navegación real.</p></article><article class="card"><h3>Tu propia maniobra</h3><p>Ejercicios adaptados al barco compatible, grabación y revisión de decisiones; barcos de Vessel adoptados por versión.</p></article></div><p class="note">Recuentos documentales, no certificación: las pruebas automáticas y las revisiones por modelos no sustituyen a instructores humanos, mediciones reales ni pruebas completas en dispositivos. Los planos de maniobra, «Ver por dentro» y los barcos de Vessel más recientes están en la versión de trabajo y se marcan así donde aparecen.</p></div></section>
 
     <section class="workshop" id="desarrollo-fisica" aria-labelledby="desarrollo-titulo">
       <div class="wrap">
@@ -190,7 +226,7 @@
           <article class="card">
             <p class="eyebrow">Propulsión y gobierno</p>
             <h3>Qué pasa al pasar de avante a atrás</h3>
-            <p>Según el perfil del barco, la inversión puede pasar progresivamente por punto muerto. El modelo admite curvas de empuje en función del régimen y la arrancada, además del efecto evolutivo de la hélice, el chorro sobre el timón, la pierna de un fueraborda y el planeo de las motoras. Así se estudia cómo cambia el gobierno entre instalaciones.</p>
+            <p>Según el perfil del barco, la inversión puede pasar progresivamente por punto muerto. El modelo admite curvas de empuje en función del régimen y la arrancada, además del efecto de la hélice sobre la popa, el chorro sobre el timón, la pata de un fueraborda y el planeo de las embarcaciones a motor. Así se estudia cómo cambia el gobierno entre instalaciones.</p>
           </article>
           <article class="card">
             <p class="eyebrow">Puerto y fondeo</p>
@@ -200,12 +236,12 @@
           <article class="card">
             <p class="eyebrow">Viento y corrientes</p>
             <h3>Cómo cambia la maniobra de una zona a otra</h3>
-            <p>El viento puede variar por rachas, posición, relieve y brisa térmica. En el código del motor ya se pueden declarar por separado el nivel del agua y la corriente. El nivel efectivo alimenta la sonda, la varada y el fondeo, mientras la carta conserva su datum.</p>
+            <p>El viento puede variar por rachas, posición, relieve y brisa térmica. En el código del motor ya se pueden declarar por separado el nivel del agua y la corriente. El nivel efectivo alimenta la sonda, la varada y el fondeo, mientras la carta mantiene su cero hidrográfico.</p>
           </article>
           <article class="card">
             <p class="eyebrow">Oleaje costero</p>
             <h3>Cómo se transforma la ola al acercarse a tierra</h3>
-            <p>La versión de desarrollo combina mar de viento y mar de fondo. En una franja costera modela refracción, abrigo y rotura por profundidad. La respuesta del casco a las crestas (flotación, balance y cabeceo) ya forma parte del motor y llega a los ejercicios navegables.</p>
+            <p>La versión de desarrollo combina mar de viento y mar de fondo. En una franja costera modela refracción, abrigo y rotura por profundidad. La respuesta del casco a las crestas (arfada, balance y cabeceo) ya forma parte del motor y llega a los ejercicios navegables.</p>
           </article>
           <article class="card">
             <p class="eyebrow">Vela y Patrón Vessel</p>
@@ -221,30 +257,30 @@
           </div>
           <div>
             <h3>Qué está disponible y qué se está validando</h3>
-            <p>El motor acoplado (maniobra, viento, corriente, marea y oleaje) mueve los ejercicios navegables, las demostraciones y la navegación libre, y la física corre en un proceso aparte del navegador para no frenar el dibujo. Todo ello se prueba en el canal de preproducción del simulador; este sitio no anuncia una versión publicada.</p>
+            <p>El motor acoplado (maniobra, viento, corriente, marea y oleaje) mueve los ejercicios navegables, las demostraciones y la navegación libre, y la física corre en un hilo aparte para no frenar el dibujo. Todo ello se prueba en el canal de preproducción del simulador; este sitio no anuncia una versión publicada.</p>
             <p>El modelo es creíble, no validado: las pruebas del motor verifican la coherencia y la reproducibilidad, no la fidelidad con el barco real. Sigue pendiente contrastar los parámetros y las maniobras con mediciones de embarcaciones reales y con la revisión de instructores.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="instructores"><div class="wrap"><p class="eyebrow">Para instructores, clubes y escuelas</p><h2>Una herramienta para explicar, ensayar y revisar.</h2><p class="lead">Explora demostraciones y ejercicios para acompañar tus clases, desde el aula hasta la práctica real. El instructor conserva el criterio pedagógico y el control de la enseñanza.</p><div class="grid"><article class="card"><h3>Demostrar</h3><p>Ilustra una maniobra y explica las consecuencias de una decisión.</p></article><article class="card"><h3>Practicar</h3><p>Propón una tarea y una variante para que el alumno ensaye por su cuenta.</p></article><article class="card"><h3>Revisar</h3><p>Utiliza la repetición como apoyo a la conversación sobre errores, no como certificación.</p></article></div><p class="note">Exploramos licencias docentes y talleres guiados; todavía no son ofertas contratables ni existe un panel Academy anunciado. No se computan horas de prácticas oficiales.</p><div class="actions"><a class="button primary" href="https://patron-sim-app.web.app/">Conocer la preproducción ↗</a></div></div></section><section id="metodo" class="dark">
+    <section id="instructores"><div class="wrap"><p class="eyebrow">Para instructores, clubes y escuelas</p><h2>Una herramienta para explicar, ensayar y revisar.</h2><p class="lead">Explora demostraciones y ejercicios para acompañar tus clases, desde el aula hasta la práctica real. El instructor conserva el criterio pedagógico y el control de la enseñanza.</p><div class="grid"><article class="card"><h3>Demostrar</h3><p>Ilustra una maniobra y explica las consecuencias de una decisión.</p></article><article class="card"><h3>Practicar</h3><p>Propón una tarea y una variante para que el alumno ensaye por su cuenta.</p></article><article class="card"><h3>Revisar</h3><p>Utiliza la repetición como apoyo a la conversación sobre errores, no como certificación.</p></article></div><p class="note">Pensamos en materiales para escuelas, pero todavía no hay nada que ofrecer. No se computan horas de prácticas oficiales.</p><div class="actions"><a class="button primary" href="https://sim.canoydamas.es/">Conocer la preproducción ↗</a></div></div></section><section id="metodo" class="dark">
       <div class="wrap split">
         <div>
           <p class="eyebrow">Patrón Estudio y Patrón SIM</p>
           <h2>Lo estudias en Patrón. Lo pones en práctica en SIM.</h2>
         </div>
         <div>
-          <p class="lead">En Estudio aprendes a reconocer una situación de vuelta encontrada. En SIM observas cómo evoluciona el encuentro, decides cuándo actuar y compruebas cómo se separan las derrotas.</p>
-          <p class="muted"><strong>Integración prevista.</strong> La arquitectura de Patrón contempla alojar SIM en la misma plataforma, con una cuenta común y el estado de práctica guardado en ella. Hoy puedes abrir el simulador desde su propia web. Estudio 0.6.0 ya dispone de cuenta y expediente, pero la cuenta compartida con SIM sigue siendo una integración prevista. SIM es complementario e independiente: no es requisito para estudiar ni sustituye prácticas reglamentarias.</p>
+          <p class="lead">Estudio te enseña la regla, por ejemplo qué hacer cuando dos barcos se encuentran de frente. En SIM la ves en el agua: decides con antelación qué maniobra hacer y compruebas cómo se separan las derrotas.</p>
+          <p class="muted">SIM es complementario e independiente: se abre desde su propia web, no es requisito para estudiar y no sustituye las prácticas reglamentarias.</p>
           <div class="actions">
-            <a class="button primary" href="https://patron-sim-app.web.app/">Practicar en SIM ↗</a>
+            <a class="button primary" href="https://sim.canoydamas.es/">Practicar en SIM ↗</a>
             <a class="button" href="./metodo.html">Conocer el método</a>
           </div>
         </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><nav class="site-footer-links" aria-label="Seguir explorando Patrón"><a href="./">Inicio</a><a href="./metodo.html">Patrón Estudio</a><a href="./sim.html">Patrón SIM</a><a href="./inversores.html">Inversores</a></nav></div></footer>
+  <footer><div class="wrap"><nav class="site-footer-links" aria-label="Seguir explorando Patrón"><a href="./">Inicio</a><a href="./metodo.html">Patrón Estudio</a><a href="./sim.html">Patrón SIM</a><a href="./vessel.html">Patrón Vessel</a><a href="./ayuda.html">Cómo ayudar</a></nav></div></footer>
 </body>
 </html>
