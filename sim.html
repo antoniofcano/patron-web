@@ -88,6 +88,7 @@
         <a href="#ejercicio-editorial">Diseño de ejercicios</a>
         <a href="#barcos">Barcos de Vessel</a>
         <a href="#fisica">Física y evaluación</a>
+        <a href="#realismo">Cómo se ve</a>
         <a href="#novedades">Novedades</a>
         <a href="#desarrollo-fisica">Desarrollo del motor</a>
         <a href="#metodo">Método Patrón</a>
@@ -206,6 +207,24 @@
           </div>
         </div>
         <p class="note physics"><strong>Alcance del modelo.</strong> La física está pensada para practicar decisiones y secuencias de maniobra. La calibración con embarcaciones reales sigue en curso. Usa SIM como complemento de las prácticas a bordo.</p>
+      </div>
+    </section>
+
+    <section class="workshop" id="realismo" aria-labelledby="realismo-titulo">
+      <div class="wrap">
+        <!-- Fuente: patron-sim/packages/escena/src (realismo.ts, agua.ts, luz-agua.ts, mar-de-viento.ts, fft-agua.ts, atmosfera.ts, ambiente.ts, vista.ts, materiales.ts, edificios-carta.ts, arboleda.ts, impostor.ts), revisado el 26-dic-2026. Las líneas de viento están en la rama de trabajo, sin desplegar. -->
+        <p class="eyebrow">Cómo se ve</p>
+        <h2 id="realismo-titulo">Técnicas para que parezca el mar.</h2>
+        <p class="lead">La imagen busca que notes el día que hace: la calma, el viento que arrecia o la noche. Es solo dibujo: no cambia cómo se mueve el barco.</p>
+        <div class="grid">
+          <article class="card"><h3>Agua</h3><p>El oleaje y el rizo siguen el viento del parte: picado, borregos, vetas y espuma en hebras, y rompiente donde hay poco fondo. La superficie refleja el cielo según el ángulo desde el que la miras (Fresnel), tiene destellos del sol y cambia de color con la profundidad. El detalle más fino, por transformada de Fourier, solo está en navegadores con WebGPU.</p></article>
+          <article class="card"><h3>Cielo y atmósfera</h3><p>Cielo físico con capa de nubes ligada al estado del mar y perspectiva que azula lo lejano (de día y al atardecer, con WebGPU). El cielo se cierra con el viento, hay niebla y bruma de rociones, y de noche, estrellas y cielo nocturno.</p></article>
+          <article class="card"><h3>Luz</h3><p>Sombras del sol con borde suavizado, resplandor en las luces de puerto y de navegación, y ajuste de tonos de cine (ACES o AgX según la hora). La oclusión ambiental, que oscurece los rincones, está hecha pero apagada de partida porque pesa en equipos modestos.</p></article>
+          <article class="card"><h3>Superficies</h3><p>Texturas calculadas con ruido en lugar de imágenes repetidas: casco con su brillo y suciedad en la flotación, metal, madera y piedra que cambian al mojarse, y relieve en el agua, el terreno y la vegetación.</p></article>
+          <article class="card"><h3>Puertos y orillas</h3><p>Terreno y fondo levantados de cartas generadas con datos abiertos, edificios del pueblo a partir de datos abiertos, arboleda de ribera y barcos amarrados.</p></article>
+          <article class="card"><h3>Que vaya fluido</h3><p>La malla del agua es más fina cerca de la cámara y más gruesa lejos, los barcos lejanos se sustituyen por imágenes ligeras y cada efecto costoso se puede apagar por separado para medirlo.</p></article>
+        </div>
+        <p class="note">No todo está en todos los equipos: algunos efectos necesitan WebGPU. En preparación: hebras de viento en el aire al navegar a vela. Lo que se ve es orientativo y falta medirlo en más móviles y tabletas.</p>
       </div>
     </section>
 
