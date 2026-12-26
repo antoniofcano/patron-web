@@ -150,7 +150,7 @@
       </div>
     </section>
 
-    <section class="workshop" id="escuela-vela"><div class="wrap"><p class="eyebrow">Escuela de vela</p><h2>Del viento a tu primera virada.</h2><p class="lead">Once lecciones a bordo, de lo concreto a lo abstracto. Aprende una decisión cada vez.</p><div class="grid"><article class="card"><h3>Lee el viento</h3><p>Reconoce de dónde llega el viento, aprende a orzar (acercar la proa al viento) y a arribar (alejarla), y mira cómo cambia la vela.</p></article><article class="card"><h3>Trimado y rumbo</h3><p>Caza y lasca la escota hasta que la vela deje de flamear, y practica ceñida, través y largo.</p></article><article class="card"><h3>Cambia de rumbo</h3><p>Practica viradas, trasluchadas y navegación hacia una boya con ayudas progresivas.</p></article></div><!-- Fuente: ESTADO.md (11 lecciones; revisadas por tres modelos, no por personas; sin rizos, con 27 nudos el modelo no vale). -->
+    <section class="workshop" id="escuela-vela"><div class="wrap"><p class="eyebrow">Escuela de vela</p><h2>Del viento a tu primera virada.</h2><p class="lead">Catorce lecciones a bordo, de lo concreto a lo abstracto. Aprende una decisión cada vez.</p><div class="grid"><article class="card"><h3>Lee el viento</h3><p>Reconoce de dónde llega el viento, aprende a orzar (acercar la proa al viento) y a arribar (alejarla), y mira cómo cambia la vela.</p></article><article class="card"><h3>Trimado y rumbo</h3><p>Caza y lasca la escota hasta que la vela deje de flamear, y practica ceñida, través y largo.</p></article><article class="card"><h3>Cambia de rumbo</h3><p>Practica viradas, trasluchadas y navegación hacia una boya con ayudas progresivas.</p></article></div><!-- Fuente: ESTADO.md (14 lecciones, 26-dic-2026; revisadas por tres modelos, no por personas; sin rizos, con 27 nudos el modelo no vale). -->
 <p class="note">La escuela está en desarrollo. Sus lecciones se han revisado con modelos de lenguaje; falta la revisión de un regatista y un instructor. No sustituye clases a bordo. No se practica a tomar rizos (reducir vela), así que no sirve para viento fuerte: en la práctica real se riza antes de que haga falta. Tampoco representa con fidelidad todas las condiciones de viento.</p><div class="actions"><a class="button primary" href="https://sim.canoydamas.es/">Explorar SIM ↗</a></div></div></section><section class="workshop" id="ejercicio-editorial">
       <div class="wrap">
         <p class="eyebrow">Patrón Exercises · Arquitectura propuesta</p>
@@ -212,7 +212,7 @@
 
     <section class="workshop" id="realismo" aria-labelledby="realismo-titulo">
       <div class="wrap">
-        <!-- Fuente: patron-sim/packages/escena/src (realismo.ts, agua.ts, luz-agua.ts, mar-de-viento.ts, fft-agua.ts, atmosfera.ts, ambiente.ts, vista.ts, materiales.ts, edificios-carta.ts, arboleda.ts, impostor.ts), revisado el 26-dic-2026. Las líneas de viento están en la rama de trabajo, sin desplegar. -->
+        <!-- Fuente: patron-sim/packages/escena/src (realismo.ts, agua.ts, luz-agua.ts, mar-de-viento.ts, fft-agua.ts, atmosfera.ts, ambiente.ts, vista.ts, materiales.ts, edificios-carta.ts, arboleda.ts, impostor.ts), revisado el 26-dic-2026. Las líneas de viento, desplegadas en preproducción el 26-dic-2026 (ADR 0237). -->
         <p class="eyebrow">Cómo se ve</p>
         <h2 id="realismo-titulo">Técnicas para que parezca el mar.</h2>
         <p class="lead">La imagen busca que notes el día que hace: la calma, el viento que arrecia o la noche. Es solo dibujo: no cambia cómo se mueve el barco.</p>
@@ -224,7 +224,7 @@
           <article class="card"><h3>Puertos y orillas</h3><p>Terreno y fondo levantados de cartas generadas con datos abiertos, edificios del pueblo a partir de datos abiertos, arboleda de ribera y barcos amarrados.</p></article>
           <article class="card"><h3>Que vaya fluido</h3><p>La malla del agua es más fina cerca de la cámara y más gruesa lejos, los barcos lejanos se sustituyen por imágenes ligeras y cada efecto costoso se puede apagar por separado para medirlo.</p></article>
         </div>
-        <p class="note">No todo está en todos los equipos: algunos efectos necesitan WebGPU. En preparación: hebras de viento en el aire al navegar a vela. Lo que se ve es orientativo y falta medirlo en más móviles y tabletas.</p>
+        <p class="note">No todo está en todos los equipos: algunos efectos necesitan WebGPU. Al navegar a vela, unas hebras en el aire enseñan de dónde viene el viento; se pueden quitar. Lo que se ve es orientativo y falta medirlo en más móviles y tabletas.</p>
       </div>
     </section>
 
