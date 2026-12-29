@@ -64,6 +64,12 @@
       .hero-copy { padding-block:clamp(190px,51vw,350px) 2.75rem }
       .split,.grid { grid-template-columns:1fr }
     }
+      #reto ol { max-width:64ch; padding-left:1.45rem; line-height:1.65 }
+    #reto li { margin-bottom:.65rem }
+    #reto li::marker { color:var(--gold); font-weight:bold }
+    #compartir { color:inherit; background:transparent; cursor:pointer; font-family:inherit }
+    #compartir[hidden] { display:none }
+    #aviso { overflow-wrap:anywhere }
   </style>
 <link rel="stylesheet" href="./assets/site-nav.css">
 </head>
@@ -101,10 +107,45 @@
         <p>Tu primera salida, tus próximas maniobras y tu aprendizaje a vela. Un entorno interactivo en 3D para ensayar decisiones, entender el barco y repetir sin prisas, con puertos reconocibles y barcos del catálogo de Patrón Vessel. Disponible en versión de pruebas (preproducción); modelo creíble, no validado.</p>
         <div class="actions">
           <a class="button primary" href="https://sim.canoydamas.es/">Abrir el simulador ↗</a>
-          <a class="button" href="#tu-recorrido">Elige tu recorrido</a>
+          <a class="button" href="#reto">Probar el reto de atraque</a>
         </div>
       </div>
     </div>
+
+    <section id="reto" class="dark" aria-labelledby="reto-titulo">
+      <div class="wrap">
+        <p class="eyebrow">Reto de atraque · Dos intentos</p>
+        <h2 id="reto-titulo">¿Dónde empieza a girar tu barco?</h2>
+        <p class="lead">Abre SIM y elige un atraque de costado. Mantén el mismo barco y las mismas condiciones en los dos intentos.</p>
+        <ol>
+          <li>Elige una referencia en el muelle. Empieza a girar al llegar a ella y fíjate en dónde acaba la proa.</li>
+          <li>Repite la maniobra. Esta vez empieza a girar un poco antes.</li>
+          <li>Compara los intentos. ¿En cuál quedaste más paralelo al muelle? ¿Qué pasó con la popa?</li>
+        </ol>
+        <div class="actions">
+          <a class="button primary" href="https://sim.canoydamas.es/">Abrir SIM ↗</a>
+          <button class="button" type="button" id="compartir" hidden>Compartir reto</button>
+        </div>
+        <p role="status" id="aviso"></p>
+        <p class="muted">¿Das clase? Pide al grupo que anticipe el resultado y después comentad qué cambió. Es un ejercicio de observación en un simulador en pruebas. La revisión corresponde al instructor.</p>
+      </div>
+    </section>
+    <script>
+      const compartir = document.getElementById('compartir');
+      compartir.hidden = false;
+      compartir.onclick = async () => {
+        const aviso = document.getElementById('aviso');
+        const url = new URL('./sim.html#reto', location.href).href;
+        aviso.textContent = '';
+        try {
+          if (navigator.share) return await navigator.share({title: 'Dos atraques en Patrón SIM', url});
+          await navigator.clipboard.writeText(url);
+          aviso.textContent = 'Enlace copiado.';
+        } catch (error) {
+          if (error.name !== 'AbortError') aviso.textContent = 'Copia este enlace para compartirlo · ' + url;
+        }
+      };
+    </script>
 
     <section id="tu-recorrido"><div class="wrap"><p class="eyebrow">Una plataforma · Diferentes necesidades</p><h2>¿Desde dónde partes?</h2><div class="grid"><article class="card"><h3>Nunca he llevado un barco</h3><p>Reconoce los mandos y realiza una primera salida guiada antes de afrontar un reto por tu cuenta.</p><a href="https://sim.canoydamas.es/">Comenzar en SIM ↗</a></article><article class="card"><h3>Tengo el título y quiero practicar</h3><p>Ensaya atraques, salidas, fondeo y decisiones de navegación; repite y revisa tu maniobra.</p><a href="#maniobra">Ver una maniobra</a></article><article class="card"><h3>Quiero aprender o mejorar a vela</h3><p>Entiende el viento, el trimado y los cambios de rumbo con un itinerario progresivo.</p><a href="#escuela-vela">Descubrir la escuela</a></article></div><p class="note">No hace falta contratar Patrón Estudio. SIM está en preproducción: puede cambiar.</p></div></section><section id="ejercicios">
       <div class="wrap">
