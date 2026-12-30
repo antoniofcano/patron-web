@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071c2a">
-  <meta name="description" content="Patrón: prepara el examen náutico con Patrón Estudio, practica maniobras y vela en 3D con Patrón SIM y conoce el barco con Patrón Vessel.">
-  <title>Patrón · Aprende, practica y conoce el barco</title>
+  <meta name="theme-color" content="#062F38">
+  <meta name="description" content="Orzando. Prepara el examen náutico con Orzando Learn, practica maniobras y vela en 3D con Orzando SIM y conoce el barco con Vessel.">
+  <title>Orzando · Aprende, practica y conoce el barco</title>
   <style>
-    :root { color-scheme: light; --navy:#071c2a; --ink:#142d39; --paper:#f2f4f1; --cyan:#79e0dd; --gold:#f0bd61; --muted:#435d67; --line:#bacccc }
+    :root { color-scheme: light; --navy:#062F38; --ink:#062F38; --paper:#F1F4E9; --cyan:#46DFC2; --gold:#46DFC2; --muted:#435d67; --line:#bacccc }
     * { box-sizing:border-box }
     body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,sans-serif }
     a { color:inherit; text-underline-offset:.2em }
@@ -18,22 +18,13 @@
     h2 { font-size:clamp(2.45rem,5vw,4.5rem); max-width:21ch }
     h3 { font-size:1.25rem; line-height:1.25 }
     .wrap { width:min(1140px, calc(100% - 40px)); margin-inline:auto }
-    .dark, header, footer { background:var(--navy); color:#f8f5ec }
+    .dark, header, footer { background:var(--navy); color:#F1F4E9 }
     nav, .actions, .footer-row { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1.5rem }
     nav, .footer-row { justify-content:space-between; padding-block:1rem }
     .brand { font-weight:900; letter-spacing:.2em; text-decoration:none; white-space:nowrap }
-    .brand span, .hero strong { color:var(--gold) }
     .navlinks { display:flex; flex-wrap:wrap; gap:.45rem 1.15rem; font-size:.88rem }
     .navlinks a { text-decoration:none; color:#c2d8db }
     .navlinks a:hover { text-decoration:underline }
-    .hero { position:relative; display:grid; min-height:clamp(550px, 82svh, 870px); align-items:center; isolation:isolate; background:#0b2939 }
-    .hero img, .hero::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
-    .hero img { object-fit:cover; object-position:65% center }
-    .hero::after { content:""; background:linear-gradient(90deg,#071c2a 0%,#071c2ae0 25%,#071c2a51 69%,#071c2a1c),linear-gradient(0deg,#071c2a 0%,transparent 35%) }
-    .hero-copy { padding-block:5rem }
-    .hero { min-height:clamp(420px,62svh,620px) }
-    .hero strong { font-weight:inherit }
-    .hero p { max-width:39ch; color:#e0eeeb; font-size:clamp(1.12rem,2vw,1.35rem) }
     .actions { margin-top:1.6rem }
     .button { display:inline-block; border:1px solid currentColor; padding:.7rem 1.05rem; border-radius:4px; font-size:.9rem; font-weight:750; text-decoration:none }
     .button:hover { text-decoration:underline }
@@ -48,60 +39,57 @@
     .split { grid-template-columns:1fr 1fr; gap:clamp(1.75rem,5vw,5rem); align-items:start }
     .card { border-top:1px solid var(--line); padding-top:1rem }
     .card p, .muted { color:var(--muted) }
-    .scenario { background:#103241; border:1px solid #315967; border-radius:6px; padding:clamp(1.15rem,3vw,2rem) }
+    .scenario { background:#10434D; border:1px solid #315967; border-radius:6px; padding:clamp(1.15rem,3vw,2rem) }
     details { padding:.8rem 0; border-top:1px solid #55737c }
     details:last-child { padding-bottom:0 }
     details p { margin:.55rem 0 0 }
     summary { cursor:pointer; font-weight:750; color:var(--cyan) }
-    .workshop { background:#e3eceb }
+    .workshop { background:#DCE7DE }
     .workshop .physics { margin-top:2rem }
     .physics { border-top:1px solid var(--line); padding-top:1rem; margin-top:1rem }
     .note { font-size:.9rem; color:var(--muted); max-width:76ch; margin-top:1.4rem }
     footer { border-top:1px solid #315967; font-size:.9rem }
     @media(max-width:760px) {
-      .hero { align-items:end; min-height:0 }
-      .hero img { height:clamp(240px,65vw,440px); object-position:69% 49% }
-      .hero::after { height:clamp(245px,66vw,445px); background:linear-gradient(0deg,#0b2939 1%,transparent 42%) }
-      .hero-copy { padding-block:clamp(190px,51vw,350px) 2.75rem }
       .split,.grid { grid-template-columns:1fr }
     }
   </style>
+<link rel="icon" href="./assets/orzando-app.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/site-nav.css">
 </head>
 <body>
   <header class="site-header">
-  <nav class="site-nav" aria-label="Navegación de Patrón">
-    <a class="site-brand" href="./" aria-label="Patrón, inicio">PATRÓN</a>
+  <nav class="site-nav" aria-label="Navegación de Orzando">
+    <a class="site-brand" href="./" aria-label="Orzando, inicio"><img src="./assets/orzando-principal.svg" width="192" height="36" alt="Orzando"></a>
     <ul class="site-links">
       <li><a href="./" aria-current="page">Inicio</a></li>
-      <li><a href="./metodo.html">Patrón Estudio</a></li>
-      <li><a href="./sim.html">Patrón SIM</a></li>
-      <li><a href="./vessel.html">Patrón Vessel</a></li>
+      <li><a href="./metodo.html">Learn</a></li>
+      <li><a href="./sim.html">SIM</a></li>
+      <li><a href="./vessel.html">Vessel</a></li>
       <li><a href="./ayuda.html">Cómo ayudar</a></li>
     </ul>
   </nav>
 </header>
   <main>
-    <div class="hero dark">
-      <img src="./assets/sim-hero.webp" width="1440" height="960" alt="" fetchpriority="high">
-      <div class="wrap hero-copy">
-        <h1>¿Cómo te saldría <strong>el segundo atraque?</strong></h1>
-        <p>Ensaya en 3D, cambia una decisión y compara los dos intentos. Si estás preparando el PER, empieza con una pregunta de carta.</p>
-        <div class="actions">
+    <div class="cover cover-index">
+      <img class="cover-art" src="./assets/travesia.webp" alt="" fetchpriority="high">
+      <div class="wrap">
+        <p class="cover-tag">Vela / Motor / Formación</p>
+        <h1>El mar se<br> aprende<br> navegando.</h1>
+        <p class="cover-intro">Ensaya un atraque en 3D o resuelve una pregunta de carta del PER. Tú eliges por dónde empezar.</p>
+        <div class="cover-links">
           <a class="button primary" href="./sim.html#reto">Probar el reto de atraque</a>
-          <a class="button" href="./metodo.html#experiencia">Resolver una pregunta tipo PER</a>
+          <a href="./metodo.html#experiencia">Resolver una pregunta PER</a>
         </div>
       </div>
     </div>
-
     <section id="productos"><div class="wrap">
-      <!-- Fuentes: metodo.html (Estudio 0.6.0, piloto); patron-sim/docs/ESTADO.md (75 ejercicios, preproducción); patron-vessel/docs/registry/estado-publicado.md (12 barcos). -->
+      <!-- Fuentes: metodo.html (Learn 0.6.0, piloto); patron-sim/docs/ESTADO.md (75 ejercicios, preproducción); patron-vessel/docs/registry/estado-publicado.md (12 barcos). -->
       <p class="eyebrow">Tres productos</p>
       <h2>¿Qué necesitas hoy?</h2>
       <div class="grid">
-        <article class="card"><p class="eyebrow">Piloto · versión 0.6.0</p><h3>Patrón Estudio</h3><p>Preparación del PER y del PY. Cada día una sesión corta que decide qué toca: clase, repaso de las ideas que se resisten o un simulacro de examen.</p><p><a href="./metodo.html">Conocer el método</a> · <a href="https://patron.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir Estudio ↗</a></p></article>
-        <article class="card"><p class="eyebrow">Preproducción</p><h3>Patrón SIM</h3><p>Simulador 3D: tu primera salida, atraques, fondeo, vela y travesías por puertos reconocibles. 75 ejercicios y 56 demostraciones. Modelo creíble, no validado.</p><p><a href="./sim.html">Conocer SIM</a> · <a href="https://sim.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir SIM ↗</a></p></article>
-        <article class="card"><p class="eyebrow">En desarrollo</p><h3>Patrón Vessel</h3><p>El catálogo de embarcaciones: doce barcos, a vela y a motor, con ficha, modelo 3D y la fuente de cada dato. Los barcos que ves en SIM salen de aquí.</p><p><a href="./vessel.html">Conocer Vessel</a> · <a href="https://vessel.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir el catálogo ↗</a></p></article>
+        <article class="card"><p class="eyebrow">Piloto · versión 0.6.0</p><h3>Orzando Learn</h3><p>Preparación del PER y del PY. Cada día una sesión corta que decide qué toca: clase, repaso de las ideas que se resisten o un simulacro de examen.</p><p><a href="./metodo.html">Conocer el método</a> · <a href="https://patron.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir Learn ↗</a></p></article>
+        <article class="card"><p class="eyebrow">Preproducción</p><h3>Orzando SIM</h3><p>Simulador 3D: tu primera salida, atraques, fondeo, vela y travesías por puertos reconocibles. 75 ejercicios y 56 demostraciones. Modelo creíble, no validado.</p><p><a href="./sim.html">Conocer SIM</a> · <a href="https://sim.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir SIM ↗</a></p></article>
+        <article class="card"><p class="eyebrow">En desarrollo</p><h3>Vessel</h3><p>El catálogo de embarcaciones: doce barcos, a vela y a motor, con ficha, modelo 3D y la fuente de cada dato. Los barcos que ves en SIM salen de aquí.</p><p><a href="./vessel.html">Conocer Vessel</a> · <a href="https://vessel.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir el catálogo ↗</a></p></article>
       </div>
     </div></section>
 
@@ -111,8 +99,8 @@
         <h2>Cada una sirve sola. Juntas se refuerzan.</h2>
       </div>
       <div>
-        <p class="lead">Estudio te enseña la regla. SIM te deja verla en el agua. Vessel te enseña el barco con el que la practicas.</p>
-        <p class="muted">No necesitas una para usar otra: puedes entrar en SIM sin estudiar con Estudio, o mirar un barco en el catálogo sin abrir el simulador.</p>
+        <p class="lead">Learn te enseña la regla. SIM te deja verla en el agua. Vessel te enseña el barco con el que la practicas.</p>
+        <p class="muted">No necesitas una para usar otra: puedes entrar en SIM sin estudiar con Learn, o mirar un barco en el catálogo sin abrir el simulador.</p>
       </div>
     </div></section>
 
@@ -121,7 +109,7 @@
       <h2>Ayúdanos a probarlo.</h2>
       <p class="lead">Todo está en versión de trabajo y puede fallar. Si vienes a probar, esto es lo que nos sirve.</p>
       <div class="grid">
-        <article class="card"><h3>Qué probar hoy</h3><p>En SIM, la primera salida, un ejercicio y una visita 3D. En Estudio, la sesión del día. En Vessel, la ficha de un barco.</p></article>
+        <article class="card"><h3>Qué probar hoy</h3><p>En SIM, la primera salida, un ejercicio y una visita 3D. En Learn, la sesión del día. En Vessel, la ficha de un barco.</p></article>
         <article class="card"><h3>Con qué dispositivo</h3><p>Ordenador, móvil o tableta. Lo que menos hemos visto, y más nos ayuda: iPhone, tabletas y mandos.</p></article>
         <article class="card"><h3>Cómo contar un fallo</h3><p>Qué hacías, en qué producto y pantalla, con qué dispositivo y navegador, y una captura si puedes. Sin datos personales.</p></article>
       </div>
@@ -143,6 +131,6 @@
       </div>
     </div></section>
   </main>
-  <footer><div class="wrap"><nav class="site-footer-links" aria-label="Seguir explorando Patrón"><a href="./">Inicio</a><a href="./metodo.html">Patrón Estudio</a><a href="./sim.html">Patrón SIM</a><a href="./vessel.html">Patrón Vessel</a><a href="./ayuda.html">Cómo ayudar</a></nav></div></footer>
+  <footer><div class="wrap"><nav class="site-footer-links" aria-label="Seguir explorando Orzando"><a href="./">Inicio</a><a href="./metodo.html">Learn</a><a href="./sim.html">SIM</a><a href="./vessel.html">Vessel</a><a href="./ayuda.html">Cómo ayudar</a></nav></div></footer>
 </body>
 </html>
