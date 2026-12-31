@@ -7,7 +7,6 @@
   <meta name="description" content="Cómo ayudar a probar y depurar Orzando: qué probar hoy, con qué dispositivos y cómo contar un fallo. Versión de trabajo, modelo creíble, no validado.">
   <title>Orzando · Cómo ayudar a probarlo</title>
   <style>
-    :root { color-scheme: light; --navy:#062F38; --ink:#062F38; --paper:#F1F4E9; --cyan:#46DFC2; --gold:#46DFC2; --muted:#435d67; --line:#bacccc }
     * { box-sizing:border-box }
     body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,sans-serif }
     a { color:inherit; text-underline-offset:.2em }
@@ -57,7 +56,8 @@
 <link rel="stylesheet" href="./assets/site-nav.css">
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
   <nav class="site-nav" aria-label="Navegación de Orzando">
     <a class="site-brand" href="./" aria-label="Orzando, inicio"><img src="./assets/orzando-principal.svg" width="192" height="36" alt="Orzando"></a>
     <ul class="site-links">
@@ -74,7 +74,7 @@
     <a href="#contar-fallo">Contar un fallo</a>
     <a href="#que-esperamos">Qué esperamos</a>
   </nav></div>
-  <main>
+  <main id="contenido" tabindex="-1">
     <div class="cover cover-ayuda">
       <img class="cover-art" src="./assets/vela.svg" alt="" fetchpriority="high">
       <div class="wrap">
@@ -85,6 +85,7 @@
           <a class="button primary" href="#que-probar">Qué probar hoy</a>
           <a href="#contar-fallo">Cómo contar un fallo</a>
         </div>
+        <p class="cover-note cover-caption">Ilustración conceptual.</p>
       </div>
     </div>
     <section id="que-probar"><div class="wrap">
@@ -93,7 +94,7 @@
       <h2>Elige un producto y úsalo como lo usarías tú.</h2>
       <p class="lead">No hace falta probarlo todo: con uno ya ayudas. Ojo: lo que hagas aquí puede perderse.</p>
       <div class="grid">
-        <article class="card"><p class="eyebrow">Preproducción</p><h3>Orzando SIM</h3><p>Haz la primera salida guiada. Después prueba un ejercicio, por ejemplo el de atraque, fijándote en los mandos, la cámara y los textos, no en si la maniobra es la que harías tú. Si te apetece, mira la visita 3D de un puerto o elige otro barco en «Mi barco» y mira si el ejercicio cambia de forma razonable (es un modelo aproximado de su tipo, no de tu barco). Necesitas conexión.</p><p><a href="https://sim.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir SIM (otra pestaña) ↗</a></p></article>
+        <article class="card"><p class="eyebrow">Preproducción</p><h3>Orzando SIM</h3><p>Haz la primera salida guiada. Después prueba un ejercicio, por ejemplo el de atraque, fijándote en los mandos, la cámara y los textos, no en si la maniobra es la que harías tú. Si te apetece, mira la visita 3D de un puerto o elige otro barco en «Mi barco» y mira si el ejercicio cambia de forma razonable (es un modelo aproximado de su tipo, no de tu barco). Necesitas conexión para la primera visita, los contenidos nuevos y la cuenta. Después vuelve a un ejercicio ya visitado con la red cortada; las cartas y barcos solo estarán disponibles si siguen guardados. Dinos si se abre, si puedes zarpar y si aparece correctamente el aviso de actualización.</p><p><a href="https://sim.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir SIM (otra pestaña) ↗</a></p></article>
         <article class="card"><p class="eyebrow">Piloto</p><h3>Orzando Learn</h3><p>Haz la sesión del día (unos minutos de estudio guiado), como si estudiaras de verdad. Fíjate en si se entiende qué te pide cada paso y si el ritmo te cansa o te aburre.</p><p><a href="https://patron.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir Learn ↗</a></p></article>
         <article class="card"><p class="eyebrow">En desarrollo</p><h3>Vessel</h3><p>Recorre el catálogo. Abre la ficha de un barco, gíralo en 3D y comprueba que cada dato indica su fuente (de dónde sale). Avisa si algo no cuadra con lo que ves.</p><p><a href="https://vessel.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir el catálogo ↗</a></p></article>
       </div>
@@ -108,7 +109,8 @@
         <article class="card"><h3>Móvil: iPhone y Android</h3><p>Es lo que menos hemos visto. Nos interesa si el simulador va fluido, si los mandos se tocan bien y si el texto se lee. Para gobernar, SIM pide el móvil en apaisado. Acaban de cambiar los mandos táctiles y el permiso para mirar moviendo el teléfono, y falta probarlos; si usas VoiceOver o TalkBack, cuéntanos qué oyes.</p></article>
         <article class="card"><h3>Tableta y mandos</h3><p>Apenas las hemos probado. Si tienes una tableta, o un mando de juego o teclado conectado, ensaya con ellos y cuéntanos qué tal.</p></article>
       </div>
-      <p class="note">Hasta ahora las visitas 3D y los ejercicios se han probado en navegador de escritorio. Móviles, tabletas y mandos están sin probar.</p>
+      <p class="note">Hasta ahora las visitas 3D, los ejercicios y el acceso sin conexión se han probado en ordenador, con Edge para las pruebas offline. Faltan pruebas reales en móviles, tabletas, mandos y lectores de pantalla.</p>
+      <div class="grid"><article class="card"><h3>Astillero y fondeo</h3><p>Elige un barco compatible, cambia un equipo del astillero y prueba el fondeo libre frente a Aguadulce. Cuéntanos si entiendes qué cambia, qué no y qué valores son supuestos.</p></article><article class="card"><h3>Mar experimental</h3><p>Desde «Tu cuenta», activa una prueba visual, navega y vuelve a desactivarla. Anota si empeora la fluidez en tu dispositivo; estos efectos no cambian el gobierno del barco.</p></article><article class="card"><h3>Sin conexión</h3><p>Visita un ejercicio con conexión, vuelve a abrirlo sin red e intenta zarpar si sus recursos están guardados. Comprueba qué sucede al elegir otro contenido no visitado; no hace falta iniciar sesión.</p></article></div>
     </div></section>
 
     <section id="contar-fallo"><div class="wrap">
@@ -121,7 +123,7 @@
         <article class="card"><h3>Qué NO enviar</h3><p>Ningún dato personal ni de tu cuenta: ni correo, ni contraseñas, ni enlaces de sesión. Si sale en la captura, tápalo antes de enviarla.</p></article>
       </div>
       <p class="note" style="font-size:1.05rem"><strong>Dónde avisar.</strong> Hay dos vías, según quién seas.</p>
-      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="grid grid-two">
         <article class="card"><h3>Si no eres técnico</h3><p>Cuéntaselo a quien te invitó a probar, con lo que has anotado. Estamos preparando un formulario sin cuenta.</p></article>
         <article class="card"><h3>Si tienes cuenta de GitHub</h3><p>Abre una incidencia (Issue) en el repositorio: <a href="https://github.com/antoniofcano/patron-web/issues/new?template=fallo.yml" rel="noopener noreferrer" target="_blank">abrir una incidencia ↗</a>. Las incidencias son públicas: no pongas datos personales ni capturas con nombres.</p></article>
       </div>

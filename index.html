@@ -7,7 +7,6 @@
   <meta name="description" content="Orzando. Prepara el examen náutico con Orzando Learn, practica maniobras y vela en 3D con Orzando SIM y conoce el barco con Vessel.">
   <title>Orzando · Aprende, practica y conoce el barco</title>
   <style>
-    :root { color-scheme: light; --navy:#062F38; --ink:#062F38; --paper:#F1F4E9; --cyan:#46DFC2; --gold:#46DFC2; --muted:#435d67; --line:#bacccc }
     * { box-sizing:border-box }
     body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,sans-serif }
     a { color:inherit; text-underline-offset:.2em }
@@ -57,7 +56,8 @@
 <link rel="stylesheet" href="./assets/site-nav.css">
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
   <nav class="site-nav" aria-label="Navegación de Orzando">
     <a class="site-brand" href="./" aria-label="Orzando, inicio"><img src="./assets/orzando-principal.svg" width="192" height="36" alt="Orzando"></a>
     <ul class="site-links">
@@ -69,7 +69,7 @@
     </ul>
   </nav>
 </header>
-  <main>
+  <main id="contenido" tabindex="-1">
     <div class="cover cover-index">
       <img class="cover-art" src="./assets/travesia.webp" alt="" fetchpriority="high">
       <div class="wrap">
@@ -80,16 +80,17 @@
           <a class="button primary" href="./sim.html#reto">Probar el reto de atraque</a>
           <a href="./metodo.html#experiencia">Resolver una pregunta PER</a>
         </div>
+        <p class="cover-note cover-caption">Imagen conceptual, no captura del simulador.</p>
       </div>
     </div>
     <section id="productos"><div class="wrap">
-      <!-- Fuentes: metodo.html (Learn 0.6.0, piloto); patron-sim/docs/ESTADO.md (75 ejercicios, preproducción); patron-vessel/docs/registry/estado-publicado.md (12 barcos). -->
+      <!-- Fuentes: metodo.html (Learn 0.6.0, piloto); patron-sim/docs/ESTADO.md a 31-dic-2026 (1.0.1 y mejoras posteriores); patron-vessel/docs/registry/estado-publicado.md (12 barcos). -->
       <p class="eyebrow">Tres productos</p>
       <h2>¿Qué necesitas hoy?</h2>
       <div class="grid">
         <article class="card"><p class="eyebrow">Piloto · versión 0.6.0</p><h3>Orzando Learn</h3><p>Preparación del PER y del PY. Cada día una sesión corta que decide qué toca: clase, repaso de las ideas que se resisten o un simulacro de examen.</p><p><a href="./metodo.html">Conocer el método</a> · <a href="https://patron.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir Learn ↗</a></p></article>
-        <article class="card"><p class="eyebrow">Preproducción</p><h3>Orzando SIM</h3><p>Simulador 3D: tu primera salida, atraques, fondeo, vela y travesías por puertos reconocibles. 75 ejercicios y 56 demostraciones. Modelo creíble, no validado.</p><p><a href="./sim.html">Conocer SIM</a> · <a href="https://sim.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir SIM ↗</a></p></article>
-        <article class="card"><p class="eyebrow">En desarrollo</p><h3>Vessel</h3><p>El catálogo de embarcaciones: doce barcos, a vela y a motor, con ficha, modelo 3D y la fuente de cada dato. Los barcos que ves en SIM salen de aquí.</p><p><a href="./vessel.html">Conocer Vessel</a> · <a href="https://vessel.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir el catálogo ↗</a></p></article>
+        <article class="card"><p class="eyebrow">Preproducción · 1.0.1</p><h3>Orzando SIM</h3><p>Simulador 3D: tu primera salida, atraques, fondeo, vela y travesías por puertos reconocibles. 75 ejercicios, 56 demostraciones y 22 actividades con las mejoras posteriores a la etiqueta. Practica sin conexión los contenidos ya visitados y guardados. Modelo creíble, no validado.</p><p><a href="./sim.html">Conocer SIM</a> · <a href="https://sim.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir SIM ↗</a></p></article>
+        <article class="card"><p class="eyebrow">En desarrollo</p><h3>Vessel</h3><p>El catálogo de embarcaciones: doce barcos, a vela y a motor, con ficha, modelo 3D y la fuente de cada dato. SIM incorpora los barcos compatibles de este catálogo, por versión, junto a sus propios modelos.</p><p><a href="./vessel.html">Conocer Vessel</a> · <a href="https://vessel.canoydamas.es/" rel="noopener noreferrer" target="_blank">Abrir el catálogo ↗</a></p></article>
       </div>
     </div></section>
 
@@ -109,7 +110,7 @@
       <h2>Ayúdanos a probarlo.</h2>
       <p class="lead">Todo está en versión de trabajo y puede fallar. Si vienes a probar, esto es lo que nos sirve.</p>
       <div class="grid">
-        <article class="card"><h3>Qué probar hoy</h3><p>En SIM, la primera salida, un ejercicio y una visita 3D. En Learn, la sesión del día. En Vessel, la ficha de un barco.</p></article>
+        <article class="card"><h3>Qué probar hoy</h3><p>En SIM, la primera salida, un ejercicio y una visita 3D. Prueba también el astillero y volver a un ejercicio ya visitado sin conexión. En Learn, la sesión del día. En Vessel, la ficha de un barco.</p></article>
         <article class="card"><h3>Con qué dispositivo</h3><p>Ordenador, móvil o tableta. Lo que menos hemos visto, y más nos ayuda: iPhone, tabletas y mandos.</p></article>
         <article class="card"><h3>Cómo contar un fallo</h3><p>Qué hacías, en qué producto y pantalla, con qué dispositivo y navegador, y una captura si puedes. Sin datos personales.</p></article>
       </div>

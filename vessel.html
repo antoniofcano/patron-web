@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#062F38">
-  <meta name="description" content="Vessel: el catálogo de embarcaciones de Orzando, con ficha, modelo 3D y datos con la fuente de cada cifra. Doce barcos, seis a vela y seis a motor, que también se ven en Orzando SIM.">
+  <meta name="description" content="Vessel: el catálogo de embarcaciones de Orzando, con ficha, modelo 3D y datos con la fuente de cada cifra. Doce barcos, seis a vela y seis a motor, integrados en Orzando SIM según su compatibilidad.">
   <title>Vessel · Conoce el barco antes de subir a bordo</title>
   <style>
-    :root { color-scheme: light; --navy:#062F38; --ink:#062F38; --paper:#F1F4E9; --cyan:#46DFC2; --gold:#46DFC2; --muted:#435d67; --line:#bacccc }
     * { box-sizing:border-box }
     body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,sans-serif }
     a { color:inherit; text-underline-offset:.2em }
@@ -57,7 +56,8 @@
 <link rel="stylesheet" href="./assets/site-nav.css">
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
   <nav class="site-nav" aria-label="Navegación de Orzando">
     <a class="site-brand" href="./" aria-label="Orzando, inicio"><img src="./assets/orzando-principal.svg" width="192" height="36" alt="Orzando"></a>
     <ul class="site-links">
@@ -75,18 +75,19 @@
         <a href="#para-quien">Para quién</a>
         <a href="#rigor">Cómo se documenta</a>
       </nav></div>
-  <main>
+  <main id="contenido" tabindex="-1">
     <div class="cover cover-vessel">
       <img class="cover-art" src="./assets/velero.svg" alt="" fetchpriority="high">
       <div class="wrap">
         <p class="cover-tag">Vessel / Catálogo de Orzando</p>
         <h1>Conoce<br> tu barco.</h1>
-        <p class="cover-intro">Explora doce embarcaciones a vela y a motor. Consulta sus fichas y reconoce en 3D los barcos que verás en SIM.</p>
+        <p class="cover-intro">Explora doce embarcaciones a vela y a motor. Consulta sus fichas y reconoce en 3D los modelos que SIM incorpora según su compatibilidad.</p>
         <div class="cover-links">
           <a class="button primary" href="https://vessel.canoydamas.es/">Abrir el catálogo ↗</a>
           <a href="#sim">Cómo lo usa SIM</a>
         </div>
         <p class="cover-note">En desarrollo · Modelos de referencia, sin certificación</p>
+        <p class="cover-note cover-caption">Ilustración conceptual.</p>
       </div>
     </div>
     <section id="que-es"><div class="wrap">
@@ -104,7 +105,7 @@
       <!-- Cifra: 12 paquetes en el Registry público (patron-vessel, docs/registry/estado-publicado.md, 8-dic-2026; Sim los cuenta igual en CHANGELOG, 16-dic-2026). Reparto 6 a vela / 6 a motor contado a mano sobre esa lista: un catamarán y cinco monocascos; cuatro lanchas, una semirrígida y un yate con flybridge. -->
       <p class="eyebrow">Qué barcos</p>
       <h2>Doce embarcaciones, de la lancha al catamarán.</h2>
-      <p class="lead">La flota publicada hoy tiene doce barcos: seis veleros (cinco monocascos de distinto tamaño y un catamarán) y seis a motor (cuatro lanchas, una semirrígida y un yate con flybridge).</p>
+      <p class="lead">El catálogo documentado reúne doce barcos: seis veleros (cinco monocascos de distinto tamaño y un catamarán) y seis a motor (cuatro lanchas, una semirrígida y un yate con flybridge). El Registry documenta 62 versiones de esos paquetes a 16 de diciembre; no son 62 barcos distintos.</p>
       <div class="grid">
         <article class="card"><h3>Veleros</h3><p>Desde un velero ligero para aprender hasta un crucero de familia y un catamarán. Algunos llevan un perfil de velas ilustrativo, que SIM usa en la escuela de vela.</p></article>
         <article class="card"><h3>A motor</h3><p>Lanchas abiertas y con cabina, una semirrígida y un yate con flybridge. Para practicar maniobras de puerto con el barco que más se parece al tuyo.</p></article>
@@ -117,13 +118,14 @@
       <div>
         <p class="eyebrow">Vessel y Orzando SIM</p>
         <h2>El barco del catálogo es el que sale en el simulador.</h2>
-        <p class="lead">SIM lee los barcos de Vessel por versión y los pone en el agua: amarrados en los puertos, a tu mando o a la vista en «Mi barco».</p>
+        <p class="lead">SIM adopta los barcos de Vessel por versión y según compatibilidad: amarrados en los puertos donde caben, a tu mando o a la vista en «Mi barco». El varadero permite personalizar los colores de los siete modelos que separan las piezas necesarias desde la 1.0.1; los otros cinco conservan su textura.</p>
       </div>
       <div class="scenario">
         <h3>Qué puedes hacer con un barco de Vessel en SIM</h3>
         <details open><summary>Practicar con él</summary><p>Los ejercicios se adaptan al barco que elijas. Un barco que no cabe en una plaza, como el yate más grande, no se pone en esa plaza.</p></details>
         <details><summary>Reconocer sus partes</summary><p>El ejercicio «Las partes del barco» usa las partes con nombre del modelo: resalta las partes que de verdad lleva y pregunta solo por ellas. No sustituye a verlas en un barco real.</p></details>
-        <details><summary>Verlo por dentro</summary><p>En los barcos con interior, puedes quitar la cubierta y recorrer salón, cocina, camarotes o sala de máquinas. El interior es orientativo y supuesto. Esta función está en la versión de trabajo de SIM, aún sin desplegar.</p></details>
+        <details><summary>Verlo por dentro</summary><p>En los barcos con interior, puedes quitar la cubierta y recorrer salón, cocina, camarotes o sala de máquinas. El interior es orientativo y supuesto. Se accede desde el varadero en la versión de pruebas desplegada; no todos los modelos disponen de interior.</p></details>
+        <details><summary>Personalizar equipamiento</summary><p>Desde las mejoras desplegadas el 30 de diciembre, el astillero permite probar distintos equipos compatibles de fondeo, propulsión, gobierno y amarre. Las cifras son orientativas y no han sido revisadas por un instructor.</p></details>
         <details><summary>Navegar a vela</summary><p>En los veleros con perfil de velas, la escuela de vela usa ese perfil. Es ilustrativo, no una polar ni una calibración.</p></details>
       </div>
     </div></section>
