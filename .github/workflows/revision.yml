@@ -1,0 +1,28 @@
+name: Revisar landings de Orzando
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/validate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tests/logic.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+        env:
+          ORZANDO_SCREENSHOTS: /tmp/orzando-preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orzando-capturas-de-revision
+          path: /tmp/orzando-preview
+          if-no-files-found: ignore
